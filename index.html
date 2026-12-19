@@ -54,17 +54,12 @@
 
     <section class="wrap" id="univers">
       <div class="sectionhead"><span class="eyebrow">Nos univers</span><h2>Trouvez votre coup de cœur</h2><p>Des créations pour offrir, décorer ou simplement se faire plaisir.</p></div>
-      <div class="categories">
-        <a class="category" href="#boutique" onclick="setCategory('Décoration')" style="--photo:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80')"><span>Décoration</span></a>
-        <a class="category" href="#boutique" onclick="setCategory('Bijoux')" style="--photo:url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80')"><span>Bijoux</span></a>
-        <a class="category" href="#boutique" onclick="setCategory('Accessoires')" style="--photo:url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=80')"><span>Accessoires</span></a>
-        <a class="category" href="#personnalisation" style="--photo:url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=700&q=80')"><span>Sur mesure</span></a>
-      </div>
+      <div class="categories" id="category-cards"></div>
     </section>
 
     <section class="wrap" id="boutique">
       <div class="sectionhead"><span class="eyebrow">La sélection de l'atelier</span><h2>La boutique</h2><p>Chaque pièce est réalisée avec soin. Explorez les modèles et trouvez celui qui vous ressemble.</p></div>
-      <div class="shopbar"><input class="field search" id="search" type="search" placeholder="Rechercher un article..." oninput="renderProducts()"><select class="field" id="category" onchange="renderProducts()"><option value="">Toutes les catégories</option><option>Décoration</option><option>Bijoux</option><option>Accessoires</option><option>Personnalisé</option></select><select class="field" id="sort" onchange="renderProducts()"><option value="featured">Trier : sélection</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
+      <div class="shopbar"><input class="field search" id="search" type="search" placeholder="Rechercher un article..." oninput="renderProducts()"><select class="field" id="category" onchange="renderProducts()"><option value="">Tous les articles</option></select><select class="field" id="sort" onchange="renderProducts()"><option value="featured">Trier : sélection</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
       <div class="products" id="products"></div>
     </section>
 
@@ -107,17 +102,28 @@
 
   <script>
     const products = [
-      {id:1,name:"Plateau marbré",category:"Décoration",price:28,desc:"Un plateau décoratif aux effets marbrés et aux reflets délicats. Idéal sur une coiffeuse, une console ou une table basse. Chaque motif est unique.",image:"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",options:"Nuances crème, beige, blanc et touches dorées selon disponibilité."},
-      {id:2,name:"Porte-clés personnalisé",category:"Accessoires",price:12,desc:"Un petit accessoire à emporter partout. Personnalisation possible avec une initiale, des couleurs et des inclusions décoratives.",image:"https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=800&q=80",options:"Initiale, couleur et décor à définir ensemble."},
-      {id:3,name:"Dessous de verre — lot de 4",category:"Décoration",price:22,desc:"Un ensemble de dessous de verre décoratifs pour habiller vos tables et protéger vos surfaces. Vendus par lot de quatre.",image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",options:"Plusieurs harmonies de couleurs possibles."},
-      {id:4,name:"Vide-poche organique",category:"Décoration",price:19,desc:"Une coupelle pratique et décorative pour déposer bijoux, clés ou petits objets du quotidien.",image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=80",options:"Forme et nuances selon les modèles disponibles."},
-      {id:5,name:"Boucles d'oreilles",category:"Bijoux",price:16,desc:"Des boucles d'oreilles légères au style délicat, réalisées en petites séries. Une jolie idée cadeau.",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",options:"Forme, couleur et apprêts à confirmer avant commande."},
-      {id:6,name:"Pendentif artisanal",category:"Bijoux",price:18,desc:"Un pendentif original qui révèle les transparences et les nuances de la résine.",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80",options:"Choix de couleurs sur demande."},
-      {id:7,name:"Marque-page fleuri",category:"Accessoires",price:10,desc:"Un marque-page fin et original pour accompagner vos lectures. Une création délicate à offrir ou à garder.",image:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80",options:"Couleurs et inclusions florales selon disponibilité."},
-      {id:8,name:"Création sur mesure",category:"Personnalisé",price:30,desc:"Vous avez une idée particulière ? Cette fiche permet de demander un devis pour une création imaginée avec vous.",image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=80",options:"Prix indicatif de départ ; devis selon le projet."}
+      {id:1,name:"Plateau marbré",category:"Plateaux",price:28,desc:"Un plateau décoratif aux effets marbrés et aux reflets délicats. Idéal sur une coiffeuse, une console ou une table basse. Chaque motif est unique.",image:"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",options:"Nuances crème, beige, blanc et touches dorées selon disponibilité."},
+      {id:2,name:"Porte-clés personnalisé",category:"Porte-clés",price:12,desc:"Un petit accessoire à emporter partout. Personnalisation possible avec une initiale, des couleurs et des inclusions décoratives.",image:"https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=800&q=80",options:"Initiale, couleur et décor à définir ensemble."},
+      {id:3,name:"Dessous de verre — lot de 4",category:"Dessous de verre",price:22,desc:"Un ensemble de dessous de verre décoratifs pour habiller vos tables et protéger vos surfaces. Vendus par lot de quatre.",image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",options:"Plusieurs harmonies de couleurs possibles."},
+      {id:4,name:"Vide-poche organique",category:"Vide-poches",price:19,desc:"Une coupelle pratique et décorative pour déposer bijoux, clés ou petits objets du quotidien.",image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=80",options:"Forme et nuances selon les modèles disponibles."},
+      {id:5,name:"Boucles d'oreilles",category:"Boucles d’oreilles",price:16,desc:"Des boucles d'oreilles légères au style délicat, réalisées en petites séries. Une jolie idée cadeau.",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",options:"Forme, couleur et apprêts à confirmer avant commande."},
+      {id:6,name:"Pendentif artisanal",category:"Pendentifs",price:18,desc:"Un pendentif original qui révèle les transparences et les nuances de la résine.",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80",options:"Choix de couleurs sur demande."},
+      {id:7,name:"Marque-page fleuri",category:"Marque-pages",price:10,desc:"Un marque-page fin et original pour accompagner vos lectures. Une création délicate à offrir ou à garder.",image:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80",options:"Couleurs et inclusions florales selon disponibilité."},
+      {id:8,name:"Création sur mesure",category:"Sur mesure",price:30,desc:"Vous avez une idée particulière ? Cette fiche permet de demander un devis pour une création imaginée avec vous.",image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=80",options:"Prix indicatif de départ ; devis selon le projet."}
     ];
     let cart=[];
     const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+    function renderCategoryOptions(){
+      const select=document.getElementById('category');
+      const current=select.value;
+      const categories=[...new Set(products.map(p=>p.category))];
+      select.innerHTML='<option value="">Tous les articles</option>'+categories.map(cat=>'<option value="'+cat+'">'+cat+'</option>').join('');
+      if(categories.includes(current)) select.value=current;
+      document.getElementById('category-cards').innerHTML=categories.map((cat,i)=>{
+        const product=products.find(p=>p.category===cat);
+        return '<a class="category" href="#boutique" onclick="setCategory('+JSON.stringify(cat)+')" style="--photo:url(\''+product.image+'\')"><span>'+cat+'</span></a>';
+      }).join('');
+    }
     function renderProducts(){const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('category').value,sort=document.getElementById('sort').value;let list=products.filter(p=>(!cat||p.category===cat)&&(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(q));if(sort==='asc')list.sort((a,b)=>a.price-b.price);if(sort==='desc')list.sort((a,b)=>b.price-a.price);document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.image}" alt="${p.name}" loading="lazy"><div class="product-info"><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="price">${euro(p.price)}</div><div class="product-actions"><button class="smallbtn" onclick="showDetail(${p.id})">Détails</button><button class="smallbtn primary" onclick="addToCart(${p.id})">Ajouter</button></div></div></article>`).join(''):'<p>Aucun article ne correspond à votre recherche.</p>'}
     function setCategory(c){document.getElementById('category').value=c;renderProducts()}
     function showDetail(id){const p=products.find(x=>x.id===id);document.getElementById('detail-content').innerHTML=`<div class="detail"><img src="${p.image}" alt="${p.name}"><div><span class="tag">${p.category}</span><h2>${p.name}</h2><strong>${euro(p.price)}</strong><p>${p.desc}</p><p><b>Options :</b> ${p.options}</p><label for="detail-color" style="font:12px Arial">Couleur / préférence</label><input id="detail-color" class="field" placeholder="Ex. beige et doré"><p><button class="btn" onclick="addToCart(${p.id},document.getElementById('detail-color').value);closeModal('detail-modal')">Ajouter au panier</button></p></div></div>`;document.getElementById('detail-modal').classList.add('open')}
@@ -129,6 +135,7 @@
     function closeModal(id){document.getElementById(id).classList.remove('open')}
     function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
     document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('name').value,email=document.getElementById('email').value,sub=document.getElementById('subject').value,prod=document.getElementById('product-choice').value,msg=document.getElementById('message').value;const body=`Nom : ${n}%0D%0AE-mail : ${email}%0D%0ADemande : ${sub}%0D%0AArticle : ${prod}%0D%0A%0D%0AMessage : ${msg}`;location.href=`mailto:contact@votre-boutique.fr?subject=${encodeURIComponent(sub)}&body=${body}`});
+    renderCategoryOptions();
     renderProducts();
   </script>
   <style>.faq{max-width:850px;margin:0 auto;border-bottom:1px solid var(--line);padding:18px 4px}.faq summary{cursor:pointer;font-size:18px}.faq p{font:13px/1.7 Arial,sans-serif;color:var(--muted);padding:8px 0}</style>
