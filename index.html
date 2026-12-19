@@ -171,10 +171,6 @@
     function showChristmasCategories(){const box=document.getElementById('christmas-subcategories');box.style.display='block';box.innerHTML='<h3>Explorer Noël</h3><div class="christmas-links">'+christmasSubcategories.map(c=>'<button type="button" class="christmas-link" onclick="filterChristmas('+JSON.stringify(c)+')">'+c+'</button>').join('')+'</div><button type="button" class="christmas-all" onclick="filterChristmas(\'\')">Voir tous les articles de Noël</button>';box.scrollIntoView({behavior:'smooth',block:'nearest'})}
     function filterChristmas(sub){selectedChristmasSubcategory=sub;document.getElementById('category').value='Noël';document.getElementById('search').value='';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'})}
     const mainShopCategories=['Plateaux','Porte-clés','Dessous de verre','Vide-poches','Boucles d’oreilles','Pendentifs','Marque-pages','Sur mesure'];
-    let selectedChristmasSubcategory='';
-    const christmasSubcategories=['Décorations de Noël','Cadeaux de Noël','Boules et suspensions','Décoration de table','Bijoux de fête'];
-    function showChristmasCategories(){const box=document.getElementById('christmas-subcategories');box.style.display='block';box.innerHTML='<h3>Explorer Noël</h3><div class="christmas-links">'+christmasSubcategories.map(c=>'<button type="button" class="christmas-link" onclick="filterChristmas('+JSON.stringify(c)+')">'+c+'</button>').join('')+'</div><button type="button" class="christmas-all" onclick="filterChristmas(\'\')">Voir tous les articles de Noël</button>';box.scrollIntoView({behavior:'smooth',block:'nearest'})}
-    function filterChristmas(sub){selectedChristmasSubcategory=sub;document.getElementById('category').value='Noël';document.getElementById('search').value='';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'})}
     function renderCategoryOptions(){
       const select=document.getElementById('category'),current=select.value;
       const categories=[...mainShopCategories];
