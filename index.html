@@ -67,74 +67,82 @@
     @media(max-width:1000px){nav{display:none}.menu{display:inline-block}.hero{grid-template-columns:1fr}.hero-copy{padding:65px 25px}.hero-image{min-height:330px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.aboutgrid,.contactgrid{grid-template-columns:1fr;gap:28px}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
     @media(max-width:520px){.brand{font-size:18px}.nav{padding:13px}.nav-actions .iconbtn:first-child{display:none}.wrap{padding:55px 18px}.categories{gap:10px}.category{min-height:175px;padding:14px}.category span{font-size:18px}.products{gap:10px}.product-info{padding:10px}.product h3{font-size:15px}.product-actions{flex-direction:column}.steps{grid-template-columns:1fr}form{grid-template-columns:1fr}form .full{grid-column:auto}.foot{grid-template-columns:1fr}.foot>div:first-child{grid-column:auto}.detail{grid-template-columns:1fr}}
   
-    /* Une vraie page HTML par rubrique : seule la rubrique de cette page est affichée */
-    body[data-current-page="accueil"] main [data-page]:not([data-page="accueil"]),
-    body[data-current-page="boutique"] main [data-page]:not([data-page="boutique"]),
-    body[data-current-page="surmesure"] main [data-page]:not([data-page="surmesure"]),
-    body[data-current-page="atelier"] main [data-page]:not([data-page="atelier"]),
-    body[data-current-page="contact"] main [data-page]:not([data-page="contact"]){display:none!important}
+    main [data-page]{display:none}
+    main [data-page].page-visible{display:block}
     nav a.active{color:var(--gold);font-weight:700}
- 
-  </style>
+    .page-section{scroll-margin-top:100px}
+    #univers{padding:0;margin:0 0 34px}
+    #univers .sectionhead{margin-bottom:24px}
+</style>
 </head>
-<body data-current-page="accueil">
+<body>
   <div class="topline">CRÉATIONS ARTISANALES • FAITES À LA MAIN AVEC PASSION</div>
   <header>
     <div class="nav">
       <a class="brand" href="#accueil">MAGIE RÉSINE<small>OBJETS & CRÉATIONS UNIQUES</small></a>
-      <nav><a href="index.html" data-page-link="accueil">Accueil</a><a href="boutique.html" data-page-link="boutique">Boutique</a><a href="sur-mesure.html" data-page-link="surmesure">Sur mesure</a><a href="atelier.html" data-page-link="atelier">Notre atelier</a><a href="contact.html" data-page-link="contact">Contact</a></nav>
-      <div class="nav-actions"><button class="iconbtn" onclick="location.href='boutique.html'">Découvrir</button><button class="iconbtn" onclick="openCart()">Panier (<span id="cart-count">0</span>)</button><button class="iconbtn" onclick="openAdminPreview()">PRIVER</button><button class="iconbtn menu" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button></div>
+      <nav><a href="#accueil" data-page-link="accueil">Accueil</a><a href="#boutique" data-page-link="boutique">Boutique</a><a href="#personnalisation" data-page-link="surmesure">Sur mesure</a><a href="#apropos" data-page-link="atelier">Notre atelier</a><a href="#contact" data-page-link="contact">Contact</a></nav>
+      <div class="nav-actions"><button class="iconbtn" onclick="showPage('boutique')">Découvrir</button><button class="iconbtn" onclick="openCart()">Panier (<span id="cart-count">0</span>)</button><button class="iconbtn" onclick="openAdminPreview()">PRIVER</button><button class="iconbtn menu" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button></div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="accueil" data-page="accueil">
-      <div class="hero-copy"><span class="eyebrow">L'art du fait main</span><h1>De petites pièces,<br><i>de grandes émotions.</i></h1><p>Bienvenue dans un univers où la résine prend vie. Des objets décoratifs et accessoires imaginés et réalisés à la main, pour apporter une touche singulière à votre quotidien.</p><a class="btn" href="#boutique">Explorer la boutique</a></div>
+    <section class="hero page-section" id="accueil" data-page="accueil">
+      <div class="hero-copy"><span class="eyebrow">Bienvenue chez Magie Résine</span><h1>De petites pièces,<br><i>de grandes émotions.</i></h1><p>Un univers de créations artisanales en résine, imaginées pour décorer, offrir et accompagner votre quotidien. Chaque pièce est préparée avec soin et possède son caractère.</p><button class="btn" type="button" onclick="showPage('boutique')">Découvrir la boutique</button></div>
       <div class="hero-image" role="img" aria-label="Ambiance artisanale et créations décoratives"></div>
     </section>
-
-    <section class="wrap" id="univers" data-page="boutique">
-      <div class="sectionhead"><span class="eyebrow">Nos univers</span><h2>Trouvez votre coup de cœur</h2><p>Des créations pour offrir, décorer ou simplement se faire plaisir.</p></div>
-      <div class="categories" id="category-cards"></div>
-      <div id="christmas-subcategories" class="christmas-subcategories" style="display:none"></div>
+    <section class="wrap page-section" data-page="accueil">
+      <div class="sectionhead"><span class="eyebrow">Bienvenue dans mon univers</span><h2>Que trouve-t-on chez MAGIE RÉSINE ?</h2><p>Des objets décoratifs et accessoires en résine : plateaux, porte-clés, dessous de verre, vide-poches, bijoux, marque-pages et créations personnalisées.</p></div>
+      <div class="steps"><div class="step"><b>01</b><h3>Parcourez la boutique</h3><p>Découvrez les créations disponibles à la vente et celles annoncées prochainement.</p></div><div class="step"><b>02</b><h3>Imaginez votre pièce</h3><p>Vous avez une idée particulière ? Décrivez votre projet dans la rubrique Sur mesure.</p></div><div class="step"><b>03</b><h3>Échangeons</h3><p>Une question sur un article, une commande ou une livraison ? Utilisez le formulaire Contact.</p></div></div>
+      <div style="text-align:center;margin-top:30px"><button class="btn" type="button" onclick="showPage('atelier')">Découvrir l'atelier</button></div>
     </section>
-
-    <section class="wrap" id="boutique" data-page="boutique">
-      <div class="sectionhead"><span class="eyebrow">La sélection de l'atelier</span><h2>La boutique</h2><p>Chaque pièce est réalisée avec soin. Explorez les modèles et trouvez celui qui vous ressemble.</p></div>
+    <section class="wrap page-section" id="boutique" data-page="boutique">
+      <div class="sectionhead"><span class="eyebrow">Les créations</span><h2>La boutique</h2><p>Retrouvez ici les articles disponibles à la vente et les créations prochainement disponibles.</p></div>
+      <section id="univers" aria-label="Catégories de la boutique"><div class="sectionhead"><span class="eyebrow">Nos catégories</span><h2>Explorer les créations</h2></div><div class="categories" id="category-cards"></div><div id="christmas-subcategories" class="christmas-subcategories" style="display:none"></div></section>
       <div class="shopbar"><input class="field search" id="search" type="search" placeholder="Rechercher un article..." oninput="renderProducts()"><select class="field" id="category" onchange="renderProducts()"><option value="">Tous les articles</option></select><select class="field" id="sort" onchange="renderProducts()"><option value="featured">Trier : sélection</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
       <div class="products" id="products"></div>
     </section>
-
-    <section class="about" id="apropos" data-page="atelier"><div class="wrap aboutgrid">
-      <img class="aboutimg" src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85" alt="Détail d'un objet artisanal">
-      <div><span class="eyebrow">Derrière chaque création</span><h2>Un atelier, des idées et beaucoup de passion.</h2><p>Magie Résine est un espace dédié à la création d'objets uniques. Chaque pièce est imaginée, préparée et finie avec attention. Les petites variations de couleurs, de motifs et de reflets font le charme de l'artisanat : votre création ne ressemblera jamais tout à fait à une autre.</p><p>Notre envie : transformer une matière en un objet qui vous accompagne, embellit votre intérieur ou devient un cadeau plein de sens.</p><a href="#contact" class="btn light">Parlons de votre projet</a></div>
-    </div></section>
-
-    <section class="wrap" id="personnalisation" data-page="surmesure"><div class="sectionhead"><span class="eyebrow">Imaginé avec vous</span><h2>Une création à votre image</h2><p>Vous avez une idée précise ? Parlons ensemble de votre pièce personnalisée.</p></div>
-      <div class="steps"><div class="step"><b>01</b><h3>Votre inspiration</h3><p>Décrivez l'objet, les couleurs, la forme ou l'occasion qui vous inspire.</p></div><div class="step"><b>02</b><h3>Les détails</h3><p>Nous échangeons sur les possibilités, les finitions, le tarif et le délai estimé.</p></div><div class="step"><b>03</b><h3>La création</h3><p>Votre projet prend forme à l'atelier, avec soin et attention aux détails.</p></div></div>
-      <div style="text-align:center;margin-top:30px"><a class="btn" href="#contact">Demander une personnalisation</a></div>
-    </section>
-
-    <section class="about" id="commande" data-page="boutique"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Simple & transparent</span><h2>Comment commander ?</h2></div><div class="steps"><div class="step"><b>1</b><h3>Choisissez</h3><p>Parcourez la boutique et ajoutez vos coups de cœur au panier.</p></div><div class="step"><b>2</b><h3>Envoyez votre demande</h3><p>Transmettez votre sélection via le formulaire de contact pour confirmer la disponibilité.</p></div><div class="step"><b>3</b><h3>Finalisez ensemble</h3><p>Les modalités de paiement, de fabrication et de livraison sont confirmées avec vous avant validation.</p></div></div><p style="text-align:center;font:12px Arial,sans-serif;color:#786b62;margin-top:25px">Le panier et le formulaire de cette maquette sont une démonstration : aucun paiement ni envoi automatique de commande n'est activé.</p></div></section>
-
-    <section class="wrap" id="faq" data-page="contact"><div class="sectionhead"><span class="eyebrow">Besoin d'aide ?</span><h2>Questions fréquentes</h2></div>
-      <details class="faq"><summary>Les créations sont-elles toutes identiques ?</summary><p>Non. Chaque pièce est fabriquée à la main ; de légères différences de motifs et de nuances peuvent apparaître.</p></details>
-      <details class="faq"><summary>Peut-on choisir les couleurs ?</summary><p>Selon le modèle, plusieurs couleurs et finitions peuvent être proposées. Envoyez votre idée via le formulaire.</p></details>
-      <details class="faq"><summary>Quels sont les délais de fabrication ?</summary><p>Les délais dépendent de la création et des commandes en cours. Ils seront précisés lors de la confirmation.</p></details>
-      <details class="faq"><summary>Comment suivre ma commande ?</summary><p>Une fois les modalités de commande définies, les informations de suivi pourront vous être communiquées par e-mail.</p></details>
-    </section>
-
-    <section class="about" id="contact" data-page="contact"><div class="wrap contactgrid"><div class="contact-copy"><span class="eyebrow">Nous écrire</span><h2>Une question ?<br>Un projet ?</h2><p>Pour une commande, une personnalisation ou toute autre question, remplissez le formulaire. Nous pourrons échanger sur votre demande.</p><p><b>À noter :</b> ce formulaire de démonstration ouvre votre application e-mail avec le message préparé. Remplacez l'adresse de réception dans le code avant publication.</p></div>
-      <form id="contact-form">
-        <div><label for="name">Nom et prénom *</label><input class="field" id="name" required placeholder="Votre nom"></div>
-        <div><label for="email">Adresse e-mail *</label><input class="field" id="email" type="email" required placeholder="vous@email.fr"></div>
-        <div><label for="subject">Votre demande *</label><select class="field" id="subject" required><option value="">Choisir...</option><option>Question sur un article</option><option>Passer une commande</option><option>Création personnalisée</option><option>Livraison</option><option>Suivi de commande</option><option>Autre question</option></select></div>
-        <div><label for="product-choice">Article concerné</label><input class="field" id="product-choice" placeholder="Nom de l'article (facultatif)"></div>
-        <div class="full"><label for="message">Votre message *</label><textarea class="field" id="message" required placeholder="Expliquez-nous votre demande..."></textarea></div>
+    <section class="wrap page-section" id="personnalisation" data-page="surmesure">
+      <div class="sectionhead"><span class="eyebrow">Imaginé avec vous</span><h2>Une création à votre image</h2><p>Décrivez votre idée : type d'objet, couleurs, dimensions, décorations souhaitées et délai. Je pourrai étudier votre demande et revenir vers vous.</p></div>
+      <form id="custom-form">
+        <div><label for="custom-name">Nom et prénom *</label><input class="field" id="custom-name" required autocomplete="name" placeholder="Votre nom"></div>
+        <div><label for="custom-email">Adresse e-mail *</label><input class="field" id="custom-email" type="email" required autocomplete="email" placeholder="vous@email.fr"></div>
+        <div><label for="custom-phone">Téléphone</label><input class="field" id="custom-phone" type="tel" autocomplete="tel" placeholder="Votre numéro (facultatif)"></div>
+        <div><label for="custom-object">Type de création souhaitée *</label><select class="field" id="custom-object" required><option value="">Choisir...</option><option>Plateau</option><option>Porte-clés</option><option>Dessous de verre</option><option>Vide-poches</option><option>Boucles d’oreilles</option><option>Pendentif</option><option>Marque-page</option><option>Décoration</option><option>Autre / idée à discuter</option></select></div>
+        <div><label for="custom-colors">Couleurs souhaitées</label><input class="field" id="custom-colors" placeholder="Ex. rose poudré, blanc et doré"></div>
+        <div><label for="custom-size">Dimensions approximatives</label><input class="field" id="custom-size" placeholder="Ex. 20 × 15 cm"></div>
+        <div><label for="custom-inclusions">Fleurs, paillettes ou inclusions</label><input class="field" id="custom-inclusions" placeholder="Décrivez les éléments souhaités"></div>
+        <div><label for="custom-budget">Budget envisagé</label><select class="field" id="custom-budget"><option value="">À discuter</option><option>Moins de 20 €</option><option>20 à 40 €</option><option>40 à 60 €</option><option>60 à 100 €</option><option>Plus de 100 €</option></select></div>
+        <div><label for="custom-date">Date souhaitée / occasion</label><input class="field" id="custom-date" placeholder="Ex. anniversaire le 15 juin"></div>
+        <div><label for="custom-reference">Lien vers une photo d'inspiration</label><input class="field" id="custom-reference" type="url" placeholder="https://... (facultatif)"></div>
+        <div class="full"><label for="custom-description">Décrivez votre projet *</label><textarea class="field" id="custom-description" required placeholder="Expliquez votre idée, l'utilisation prévue et les détails importants..."></textarea></div>
         <div class="full"><label><input type="checkbox" required> J'accepte que mes informations soient utilisées pour répondre à ma demande. *</label></div>
+        <div class="full"><button class="btn" type="submit">Envoyer ma demande personnalisée</button></div>
+      </form>
+      <p class="notice">L'envoi prépare un e-mail avec les informations renseignées. Aucun devis n'est automatique : la faisabilité, le prix et le délai seront confirmés après échange.</p>
+    </section>
+    <section class="page-section" id="apropos" data-page="atelier">
+      <div class="about"><div class="wrap aboutgrid"><img class="aboutimg" src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85" alt="Détail d'une création artisanale"><div><span class="eyebrow">Derrière chaque création</span><h2>Un atelier, des idées et beaucoup de passion.</h2><p>MAGIE RÉSINE est un univers consacré à la création d'objets décoratifs et d'accessoires en résine. Les pièces sont pensées avec attention, depuis l'idée et le choix des couleurs jusqu'aux finitions.</p><p>La résine permet de jouer avec les transparences, les pigments, les reflets et les inclusions décoratives. Chaque création peut ainsi avoir son propre style et de petites différences qui font son caractère artisanal.</p></div></div></div>
+      <div class="wrap"><div class="sectionhead"><span class="eyebrow">De l'idée à l'objet</span><h2>Comment les créations prennent forme</h2><p>Chaque projet suit plusieurs étapes, adaptées au modèle et à ses finitions.</p></div><div class="steps"><div class="step"><b>01</b><h3>Imaginer</h3><p>Choisir la forme, l'usage, les couleurs et l'ambiance de la création.</p></div><div class="step"><b>02</b><h3>Composer</h3><p>Préparer la résine et les éléments décoratifs selon le rendu recherché.</p></div><div class="step"><b>03</b><h3>Réaliser et finir</h3><p>Donner forme à la pièce, la laisser durcir puis soigner ses finitions.</p></div></div></div>
+      <div class="wrap"><div class="sectionhead"><span class="eyebrow">Les univers de l'atelier</span><h2>Ce que je crée</h2><p>Des objets utiles, décoratifs et des petites attentions à offrir.</p></div><div class="steps"><div class="step"><h3>Décoration</h3><p>Plateaux, vide-poches et dessous de verre pour la maison.</p></div><div class="step"><h3>Accessoires</h3><p>Porte-clés et marque-pages personnalisables selon les envies.</p></div><div class="step"><h3>Bijoux & cadeaux</h3><p>Boucles d'oreilles, pendentifs et idées cadeaux en résine.</p></div></div><div style="text-align:center;margin-top:30px"><button class="btn" type="button" onclick="showPage('boutique')">Voir les créations en boutique</button></div></div>
+    </section>
+    <section class="wrap page-section" id="contact" data-page="contact">
+      <div class="sectionhead"><span class="eyebrow">Nous écrire</span><h2>Contact & renseignements</h2><p>Pour que je puisse vous répondre efficacement, indiquez les informations utiles à votre demande. Les champs marqués d'un * sont obligatoires.</p></div>
+      <form id="contact-form">
+        <div><label for="name">Nom et prénom *</label><input class="field" id="name" required autocomplete="name" placeholder="Votre nom"></div>
+        <div><label for="email">Adresse e-mail *</label><input class="field" id="email" type="email" required autocomplete="email" placeholder="vous@email.fr"></div>
+        <div><label for="phone">Téléphone</label><input class="field" id="phone" type="tel" autocomplete="tel" placeholder="Votre numéro (facultatif)"></div>
+        <div><label for="preferred-contact">Moyen de réponse préféré</label><select class="field" id="preferred-contact"><option>E-mail</option><option>Téléphone</option></select></div>
+        <div><label for="subject">Motif de votre demande *</label><select class="field" id="subject" required><option value="">Choisir...</option><option>Question sur un article</option><option>Disponibilité / prochainement</option><option>Commande</option><option>Suivi de commande</option><option>Livraison</option><option>Paiement</option><option>Création personnalisée</option><option>Autre question</option></select></div>
+        <div><label for="product-choice">Article concerné</label><input class="field" id="product-choice" placeholder="Nom ou référence de l'article"></div>
+        <div><label for="order-reference">Numéro de commande</label><input class="field" id="order-reference" placeholder="Si vous avez déjà commandé"></div>
+        <div><label for="contact-city">Ville</label><input class="field" id="contact-city" autocomplete="address-level2" placeholder="Votre ville"></div>
+        <div class="full"><label for="contact-address">Adresse postale</label><input class="field" id="contact-address" autocomplete="street-address" placeholder="À renseigner seulement si utile à votre demande de livraison"></div>
+        <div class="full"><label for="message">Votre message *</label><textarea class="field" id="message" required placeholder="Expliquez votre question ou votre demande, avec les détails qui peuvent m'aider à vous répondre..."></textarea></div>
+        <div class="full"><label><input type="checkbox" required> J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande. *</label></div>
         <div class="full"><button class="btn" type="submit">Préparer mon message</button></div>
       </form>
-    </div></section>
+      <p class="notice">Le formulaire prépare un e-mail dans votre application de messagerie. Il ne stocke pas encore les demandes sur le site et l'envoi automatique n'est pas activé.</p>
+    </section>
   </main>
 
   <footer><div class="foot"><div><div class="brand">MAGIE RÉSINE<small style="color:#c6a77e">OBJETS & CRÉATIONS UNIQUES</small></div><p>Des créations artisanales en résine, imaginées avec passion et réalisées avec soin.</p></div><div><h3>La boutique</h3><p><a href="#boutique">Toutes les créations</a><br><a href="#personnalisation">Personnalisation</a><br><a href="#commande">Comment commander</a></p></div><div><h3>Informations</h3><p><a href="#faq">FAQ</a><br><a href="#contact">Contact</a><br><a href="#" onclick="alert('Ajoutez ici vos mentions légales et CGV avant la mise en ligne.')">Mentions légales & CGV</a></p></div></div><div class="copyright">© 2025 Magie Résine — Maquette de boutique. Tous droits réservés.</div></footer>
@@ -188,7 +196,20 @@
     function sendCart(){const lines=cart.map(p=>'- '+p.name+' ('+euro(p.price)+') '+(p.option||'')).join('%0D%0A'),payment=document.getElementById('cart-payment')?.value||'Non choisi',total=euro(cart.reduce((sum,p)=>sum+p.price,0));location.href='mailto:contact@votre-boutique.fr?subject=Demande%20de%20commande&body=Bonjour,%0D%0AJe%20souhaite%20commander%20:%0D%0A'+lines+'%0D%0A%0D%0ATotal%20indicatif%20:%20'+encodeURIComponent(total)+'%0D%0AMode%20de%20paiement%20souhaité%20:%20'+encodeURIComponent(payment)+'%0D%0A%0D%0AMerci.'}
     function closeModal(id){document.getElementById(id).classList.remove('open')}
     function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
-    document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('name').value,email=document.getElementById('email').value,sub=document.getElementById('subject').value,prod=document.getElementById('product-choice').value,msg=document.getElementById('message').value;const body=`Nom : ${n}%0D%0AE-mail : ${email}%0D%0ADemande : ${sub}%0D%0AArticle : ${prod}%0D%0A%0D%0AMessage : ${msg}`;location.href=`mailto:contact@votre-boutique.fr?subject=${encodeURIComponent(sub)}&body=${body}`});
+    function sendFormByEmail(formId,subject,fields){
+      const form=document.getElementById(formId);if(!form)return;
+      form.addEventListener('submit',e=>{
+        e.preventDefault();
+        const lines=fields.map(([label,id])=>label+' : '+(document.getElementById(id)?.value||'Non renseigné'));
+        location.href='mailto:contact@votre-boutique.fr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+      });
+    }
+    sendFormByEmail('contact-form','Demande de contact MAGIE RESINE',[
+      ['Nom et prénom','name'],['E-mail','email'],['Téléphone','phone'],['Moyen de réponse préféré','preferred-contact'],['Motif','subject'],['Article concerné','product-choice'],['Numéro de commande','order-reference'],['Ville','contact-city'],['Adresse postale','contact-address'],['Message','message']
+    ]);
+    sendFormByEmail('custom-form','Demande de création sur mesure MAGIE RESINE',[
+      ['Nom et prénom','custom-name'],['E-mail','custom-email'],['Téléphone','custom-phone'],['Type de création','custom-object'],['Couleurs','custom-colors'],['Dimensions','custom-size'],['Inclusions décoratives','custom-inclusions'],['Budget','custom-budget'],['Date / occasion','custom-date'],['Photo inspiration','custom-reference'],['Description du projet','custom-description']
+    ]);
     renderCategoryOptions();
     renderProducts();
   </script>
@@ -416,34 +437,33 @@
 
 
   <script>
-    (function(){
-      const files={accueil:'index.html',boutique:'boutique.html',surmesure:'sur-mesure.html',atelier:'atelier.html',contact:'contact.html'};
-      document.addEventListener('click',function(event){
-        const link=event.target.closest('a[href^="#"]');
-        if(!link)return;
-        const id=decodeURIComponent(link.getAttribute('href').slice(1));
-        const target=document.getElementById(id);
-        if(!target)return;
-        const section=target.closest('main [data-page]');
-        if(!section)return;
-        event.preventDefault();
-        const page=section.dataset.page;
-        if(page!==document.body.dataset.currentPage){
-          window.location.href=files[page]+'#'+encodeURIComponent(id);
-        }else{
-          target.scrollIntoView({behavior:'smooth',block:'start'});
-          history.replaceState(null,'','#'+encodeURIComponent(id));
-        }
-      });
-      window.addEventListener('DOMContentLoaded',function(){
-        const link=document.querySelector('nav [data-page-link="'+document.body.dataset.currentPage+'"]');
-        if(link)link.classList.add('active');
-        const id=decodeURIComponent(location.hash.slice(1));
-        if(id){const target=document.getElementById(id);if(target&&target.closest('main [data-page]')?.dataset.page===document.body.dataset.currentPage)setTimeout(()=>target.scrollIntoView({block:'start'}),50);}
-      });
-    })();
+    function showPage(page){
+      const valid=['accueil','boutique','surmesure','atelier','contact'];
+      if(!valid.includes(page))page='accueil';
+      document.querySelectorAll('main [data-page]').forEach(section=>section.classList.toggle('page-visible',section.dataset.page===page));
+      document.querySelectorAll('nav [data-page-link]').forEach(link=>link.classList.toggle('active',link.dataset.pageLink===page));
+      const nav=document.querySelector('header nav');
+      if(nav&&window.innerWidth<=1000)nav.style.display='none';
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(history.replaceState)history.replaceState(null,'','#'+page);
+    }
+    document.addEventListener('click',function(event){
+      const link=event.target.closest('a[href^="#"]');if(!link)return;
+      const id=decodeURIComponent(link.getAttribute('href').slice(1));
+      const target=document.getElementById(id);if(!target)return;
+      const section=target.closest('main [data-page]');if(!section)return;
+      event.preventDefault();
+      const page=section.dataset.page;
+      if(page!==document.querySelector('main [data-page].page-visible')?.dataset.page)showPage(page);
+      if(!['accueil','boutique','personnalisation','apropos','contact'].includes(id))setTimeout(()=>target.scrollIntoView({behavior:'smooth'}),30);
+    });
+    window.addEventListener('DOMContentLoaded',()=>{
+      const requested=decodeURIComponent(location.hash.slice(1));
+      const target=document.getElementById(requested);
+      const section=target&&target.closest('main [data-page]');
+      showPage(section?section.dataset.page:'accueil');
+    });
   </script>
  
 </body>
 </html>
-  <style>.category-unavailable{grid-column:1/-1;text-align:center;padding:32px 18px;margin:12px 0;border:1px dashed var(--line);color:var(--muted);font:600 15px Arial,sans-serif;letter-spacing:.04em}</style>
