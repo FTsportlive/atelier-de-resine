@@ -41,49 +41,49 @@
   <header>
     <div class="nav">
       <a class="brand" href="#accueil">MAGIE RÉSINE<small>OBJETS & CRÉATIONS UNIQUES</small></a>
-      <nav><a href="#accueil">Accueil</a><a href="#boutique">Boutique</a><a href="#personnalisation">Sur mesure</a><a href="#apropos">Notre atelier</a><a href="#contact">Contact</a></nav>
+      <nav><a href="#accueil" data-page-link="accueil">Accueil</a><a href="#boutique" data-page-link="boutique">Boutique</a><a href="#personnalisation" data-page-link="surmesure">Sur mesure</a><a href="#apropos" data-page-link="atelier">Notre atelier</a><a href="#contact" data-page-link="contact">Contact</a></nav>
       <div class="nav-actions"><button class="iconbtn" onclick="document.querySelector('#boutique').scrollIntoView()">Découvrir</button><button class="iconbtn" onclick="openCart()">Panier (<span id="cart-count">0</span>)</button><button class="iconbtn" onclick="openAdminPreview()">PRIVER</button><button class="iconbtn menu" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button></div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="accueil">
+    <section class="hero" id="accueil" data-page="accueil">
       <div class="hero-copy"><span class="eyebrow">L'art du fait main</span><h1>De petites pièces,<br><i>de grandes émotions.</i></h1><p>Bienvenue dans un univers où la résine prend vie. Des objets décoratifs et accessoires imaginés et réalisés à la main, pour apporter une touche singulière à votre quotidien.</p><a class="btn" href="#boutique">Explorer la boutique</a></div>
       <div class="hero-image" role="img" aria-label="Ambiance artisanale et créations décoratives"></div>
     </section>
 
-    <section class="wrap" id="univers">
+    <section class="wrap" id="univers" data-page="boutique">
       <div class="sectionhead"><span class="eyebrow">Nos univers</span><h2>Trouvez votre coup de cœur</h2><p>Des créations pour offrir, décorer ou simplement se faire plaisir.</p></div>
       <div class="categories" id="category-cards"></div>
       <div id="christmas-subcategories" class="christmas-subcategories" style="display:none"></div>
     </section>
 
-    <section class="wrap" id="boutique">
+    <section class="wrap" id="boutique" data-page="boutique">
       <div class="sectionhead"><span class="eyebrow">La sélection de l'atelier</span><h2>La boutique</h2><p>Chaque pièce est réalisée avec soin. Explorez les modèles et trouvez celui qui vous ressemble.</p></div>
       <div class="shopbar"><input class="field search" id="search" type="search" placeholder="Rechercher un article..." oninput="renderProducts()"><select class="field" id="category" onchange="renderProducts()"><option value="">Tous les articles</option></select><select class="field" id="sort" onchange="renderProducts()"><option value="featured">Trier : sélection</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
       <div class="products" id="products"></div>
     </section>
 
-    <section class="about" id="apropos"><div class="wrap aboutgrid">
+    <section class="about" id="apropos" data-page="atelier"><div class="wrap aboutgrid">
       <img class="aboutimg" src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85" alt="Détail d'un objet artisanal">
       <div><span class="eyebrow">Derrière chaque création</span><h2>Un atelier, des idées et beaucoup de passion.</h2><p>Magie Résine est un espace dédié à la création d'objets uniques. Chaque pièce est imaginée, préparée et finie avec attention. Les petites variations de couleurs, de motifs et de reflets font le charme de l'artisanat : votre création ne ressemblera jamais tout à fait à une autre.</p><p>Notre envie : transformer une matière en un objet qui vous accompagne, embellit votre intérieur ou devient un cadeau plein de sens.</p><a href="#contact" class="btn light">Parlons de votre projet</a></div>
     </div></section>
 
-    <section class="wrap" id="personnalisation"><div class="sectionhead"><span class="eyebrow">Imaginé avec vous</span><h2>Une création à votre image</h2><p>Vous avez une idée précise ? Parlons ensemble de votre pièce personnalisée.</p></div>
+    <section class="wrap" id="personnalisation" data-page="surmesure"><div class="sectionhead"><span class="eyebrow">Imaginé avec vous</span><h2>Une création à votre image</h2><p>Vous avez une idée précise ? Parlons ensemble de votre pièce personnalisée.</p></div>
       <div class="steps"><div class="step"><b>01</b><h3>Votre inspiration</h3><p>Décrivez l'objet, les couleurs, la forme ou l'occasion qui vous inspire.</p></div><div class="step"><b>02</b><h3>Les détails</h3><p>Nous échangeons sur les possibilités, les finitions, le tarif et le délai estimé.</p></div><div class="step"><b>03</b><h3>La création</h3><p>Votre projet prend forme à l'atelier, avec soin et attention aux détails.</p></div></div>
       <div style="text-align:center;margin-top:30px"><a class="btn" href="#contact">Demander une personnalisation</a></div>
     </section>
 
-    <section class="about" id="commande"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Simple & transparent</span><h2>Comment commander ?</h2></div><div class="steps"><div class="step"><b>1</b><h3>Choisissez</h3><p>Parcourez la boutique et ajoutez vos coups de cœur au panier.</p></div><div class="step"><b>2</b><h3>Envoyez votre demande</h3><p>Transmettez votre sélection via le formulaire de contact pour confirmer la disponibilité.</p></div><div class="step"><b>3</b><h3>Finalisez ensemble</h3><p>Les modalités de paiement, de fabrication et de livraison sont confirmées avec vous avant validation.</p></div></div><p style="text-align:center;font:12px Arial,sans-serif;color:#786b62;margin-top:25px">Le panier et le formulaire de cette maquette sont une démonstration : aucun paiement ni envoi automatique de commande n'est activé.</p></div></section>
+    <section class="about" id="commande" data-page="boutique"><div class="wrap"><div class="sectionhead"><span class="eyebrow">Simple & transparent</span><h2>Comment commander ?</h2></div><div class="steps"><div class="step"><b>1</b><h3>Choisissez</h3><p>Parcourez la boutique et ajoutez vos coups de cœur au panier.</p></div><div class="step"><b>2</b><h3>Envoyez votre demande</h3><p>Transmettez votre sélection via le formulaire de contact pour confirmer la disponibilité.</p></div><div class="step"><b>3</b><h3>Finalisez ensemble</h3><p>Les modalités de paiement, de fabrication et de livraison sont confirmées avec vous avant validation.</p></div></div><p style="text-align:center;font:12px Arial,sans-serif;color:#786b62;margin-top:25px">Le panier et le formulaire de cette maquette sont une démonstration : aucun paiement ni envoi automatique de commande n'est activé.</p></div></section>
 
-    <section class="wrap" id="faq"><div class="sectionhead"><span class="eyebrow">Besoin d'aide ?</span><h2>Questions fréquentes</h2></div>
+    <section class="wrap" id="faq" data-page="contact"><div class="sectionhead"><span class="eyebrow">Besoin d'aide ?</span><h2>Questions fréquentes</h2></div>
       <details class="faq"><summary>Les créations sont-elles toutes identiques ?</summary><p>Non. Chaque pièce est fabriquée à la main ; de légères différences de motifs et de nuances peuvent apparaître.</p></details>
       <details class="faq"><summary>Peut-on choisir les couleurs ?</summary><p>Selon le modèle, plusieurs couleurs et finitions peuvent être proposées. Envoyez votre idée via le formulaire.</p></details>
       <details class="faq"><summary>Quels sont les délais de fabrication ?</summary><p>Les délais dépendent de la création et des commandes en cours. Ils seront précisés lors de la confirmation.</p></details>
       <details class="faq"><summary>Comment suivre ma commande ?</summary><p>Une fois les modalités de commande définies, les informations de suivi pourront vous être communiquées par e-mail.</p></details>
     </section>
 
-    <section class="about" id="contact"><div class="wrap contactgrid"><div class="contact-copy"><span class="eyebrow">Nous écrire</span><h2>Une question ?<br>Un projet ?</h2><p>Pour une commande, une personnalisation ou toute autre question, remplissez le formulaire. Nous pourrons échanger sur votre demande.</p><p><b>À noter :</b> ce formulaire de démonstration ouvre votre application e-mail avec le message préparé. Remplacez l'adresse de réception dans le code avant publication.</p></div>
+    <section class="about" id="contact" data-page="contact"><div class="wrap contactgrid"><div class="contact-copy"><span class="eyebrow">Nous écrire</span><h2>Une question ?<br>Un projet ?</h2><p>Pour une commande, une personnalisation ou toute autre question, remplissez le formulaire. Nous pourrons échanger sur votre demande.</p><p><b>À noter :</b> ce formulaire de démonstration ouvre votre application e-mail avec le message préparé. Remplacez l'adresse de réception dans le code avant publication.</p></div>
       <form id="contact-form">
         <div><label for="name">Nom et prénom *</label><input class="field" id="name" required placeholder="Votre nom"></div>
         <div><label for="email">Adresse e-mail *</label><input class="field" id="email" type="email" required placeholder="vous@email.fr"></div>
@@ -339,7 +339,35 @@
       const o=demoOrders[i], rows=o.items.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+Number(x[2]).toFixed(2)+' €</td><td>'+Number(x[1]*x[2]).toFixed(2)+' €</td></tr>').join('');
       const last4=(o.cardLast4&&/^\\d{4}$/.test(o.cardLast4))?'•••• '+o.cardLast4:'Non communiqué';
       const paid=String(o.paymentStatus||'').toLowerCase()==='payé';
-      const html='<!doctype html><html lang="fr"><meta charset="utf-8"><title>Facture '+o.id+'</title><style>body{font:14px Arial,sans-serif;color:#302923;max-width:850px;margin:40px auto;padding:20px}h1{font:normal 30px Georgia}h2{font-size:16px;margin-top:28px}header{display:flex;justify-content:space-between;gap:25px}small{color:#786b62}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}th{background:#f8f5f0}.total{text-align:right;font-size:19px;margin-top:20px}.stamp{padding:12px;background:#f8f5f0;margin:20px 0;font-weight:bold}.muted{color:#786b62;font-size:12px;line-height:1.6}@media print{button{display:none}}</style><body><header><div><h1>MAGIE RÉSINE</h1><b>Facture</b><p class="muted">Adresse professionnelle : à compléter<br>SIREN/SIRET : à compléter<br>TVA intracommunautaire : le cas échéant, à compléter<br>E-mail / téléphone : à compléter</p></div><div><h2>FACTURE '+o.id+'</h2><p>Date : '+o.date+'<br>Référence commande : '+o.id+'</p></div></header><div class="stamp">'+(paid?'FACTURE PAYÉE — paiement confirmé':'DOCUMENT DE DÉMONSTRATION — NON PAYÉ / À CONFIRMER')+'</div><h2>Facturé à</h2><p>'+o.name+'<br>'+o.email+'<br>'+o.phone+'<br>'+o.address+'</p><h2>Détail des articles</h2><table><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total"><b>Total à payer : '+Number(o.total).toFixed(2)+' €</b></p><h2>Paiement</h2><p>Moyen de paiement : '+(o.paymentMethod||'Non renseigné')+'<br>Carte : '+last4+'<br>Statut : '+(o.paymentStatus||'Non confirmé')+'</p><h2>Informations complémentaires</h2><p>Statut de commande : '+o.status+'<br>Note : '+(o.note||'Aucune')+'</p><p class="muted">Les quatre derniers chiffres sont une information indicative fournie par le prestataire de paiement. Le numéro complet de carte et le cryptogramme ne sont jamais enregistrés sur cette boutique. Les informations légales du vendeur doivent être complétées avant l’émission de factures définitives.</p><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></body></html>';
+      const html='<!doctype html><html lang="fr"><meta charset="utf-8"><title>Facture '+o.id+'</title><style>body{font:14px Arial,sans-serif;color:#302923;max-width:850px;margin:40px auto;padding:20px}h1{font:normal 30px Georgia}h2{font-size:16px;margin-top:28px}header{display:flex;justify-content:space-between;gap:25px}small{color:#786b62}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}th{background:#f8f5f0}.total{text-align:right;font-size:19px;margin-top:20px}.stamp{padding:12px;background:#f8f5f0;margin:20px 0;font-weight:bold}.muted{color:#786b62;font-size:12px;line-height:1.6}@media print{button{display:none}}</style><body><header><div><h1>MAGIE RÉSINE</h1><b>Facture</b><p class="muted">Adresse professionnelle : à compléter<br>SIREN/SIRET : à compléter<br>TVA intracommunautaire : le cas échéant, à compléter<br>E-mail / téléphone : à compléter</p></div><div><h2>FACTURE '+o.id+'</h2><p>Date : '+o.date+'<br>Référence commande : '+o.id+'</p></div></header><div class="stamp">'+(paid?'FACTURE PAYÉE — paiement confirmé':'DOCUMENT DE DÉMONSTRATION — NON PAYÉ / À CONFIRMER')+'</div><h2>Facturé à</h2><p>'+o.name+'<br>'+o.email+'<br>'+o.phone+'<br>'+o.address+'</p><h2>Détail des articles</h2><table><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total"><b>Total à payer : '+Number(o.total).toFixed(2)+' €</b></p><h2>Paiement</h2><p>Moyen de paiement : '+(o.paymentMethod||'Non renseigné')+'<br>Carte : '+last4+'<br>Statut : '+(o.paymentStatus||'Non confirmé')+'</p><h2>Informations complémentaires</h2><p>Statut de commande : '+o.status+'<br>Note : '+(o.note||'Aucune')+'</p><p class="muted">Les quatre derniers chiffres sont une information indicative fournie par le prestataire de paiement. Le numéro complet de carte et le cryptogramme ne sont jamais enregistrés sur cette boutique. Les informations légales du vendeur doivent être complétées avant l’émission de factures définitives.</p><button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  <style>
+    main [data-page]{display:none}
+    main [data-page].page-visible{display:block}
+    nav a.active{color:var(--gold);font-weight:700}
+  </style>
+  <script>
+    function showPage(page, targetId){
+      const valid=['accueil','boutique','surmesure','atelier','contact'];
+      if(!valid.includes(page))page='accueil';
+      document.querySelectorAll('main [data-page]').forEach(section=>section.classList.toggle('page-visible',section.dataset.page===page));
+      document.querySelectorAll('nav [data-page-link]').forEach(link=>link.classList.toggle('active',link.dataset.pageLink===page));
+      const nav=document.querySelector('header nav');if(nav&&window.innerWidth<=760)nav.style.display='none';
+      if(targetId){const target=document.getElementById(targetId);if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+      else window.scrollTo({top:0,behavior:'smooth'});
+      if(history.replaceState){const link=document.querySelector('nav [data-page-link="'+page+'"]');if(link)history.replaceState(null,'',link.getAttribute('href'));}
+    }
+    document.addEventListener('click',function(event){
+      const link=event.target.closest('a[href^="#"]');if(!link)return;
+      const id=decodeURIComponent(link.getAttribute('href').slice(1));const target=document.getElementById(id);if(!target)return;
+      const section=target.closest('main [data-page]');if(!section)return;
+      event.preventDefault();showPage(section.dataset.page,id);
+    });
+    window.addEventListener('DOMContentLoaded',()=>{
+      const id=decodeURIComponent(location.hash.slice(1));const target=id&&document.getElementById(id);const section=target&&target.closest('main [data-page]');
+      showPage(section?section.dataset.page:'accueil',section?id:null);
+    });
+  </script>
+</body></html>';
       const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer la facture.');return}w.document.open();w.document.write(html);w.document.close();
     }
     function adminMessagesHtml(){return '<div class="admin-message"><strong>Question sur un plateau marbré — Sophie L.</strong><small>18 décembre 2026 · Question sur un article</small><p>Bonjour, est-il possible de choisir une finition plus claire ? Merci !</p></div><div class="admin-message"><strong>Demande de création personnalisée — Emma R.</strong><small>17 décembre 2026 · Création personnalisée</small><p>Je souhaiterais un vide-poche avec des fleurs séchées et des tons rosés. Pouvez-vous me faire un devis ?</p></div>'}
