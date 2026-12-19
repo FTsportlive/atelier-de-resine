@@ -155,7 +155,101 @@
     .admin-message{padding:13px 0;border-bottom:1px solid #eee7e0;font-size:12px}.admin-message strong{display:block;margin-bottom:5px}.admin-message small{color:#8a7f75}.admin-message p{color:#71675f;line-height:1.5;margin:8px 0 0}.admin-detail{display:none;background:white;border:1px solid #e8e1da;border-radius:7px;padding:22px;margin-top:16px}.admin-detail.open{display:block}.admin-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.admin-detail h2{font:normal 23px Georgia,serif;margin:0}.admin-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.admin-info{background:#faf7f3;padding:13px;font-size:12px;line-height:1.6}.admin-info b{display:block;color:#8a7f75;font-size:10px;text-transform:uppercase;margin-bottom:5px}.admin-demo-note{font-size:11px;line-height:1.5;color:#8b6134;background:#fbf1e3;padding:11px 13px;border-radius:5px;margin-bottom:18px}.admin-empty{padding:28px;text-align:center;color:#8a7f75;font-size:13px}
     @media(max-width:850px){.admin-shell{grid-template-columns:1fr}.admin-side{padding:14px}.admin-logo{margin:0 0 12px}.admin-nav{display:flex;overflow:auto;gap:5px}.admin-nav button{white-space:nowrap;width:auto;padding:10px}.admin-main{padding:20px 14px}.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.admin-info-grid{grid-template-columns:1fr 1fr}.admin-table{min-width:600px}.admin-table-wrap{overflow:auto}}
     @media(max-width:480px){.admin-top{align-items:flex-start;flex-direction:column}.admin-info-grid{grid-template-columns:1fr}.admin-stat strong{font-size:24px}}
-  </style>
+  
+    /* Confort mobile : navigation, catalogue, formulaires et espace privé */
+    html{scroll-padding-top:110px}
+    img{max-width:100%}
+    button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+    button,a{touch-action:manipulation}
+    @media(max-width:850px){
+      .nav{position:relative;flex-wrap:wrap;gap:10px;padding:12px 16px}
+      .brand{font-size:clamp(15px,3.8vw,20px);white-space:normal;line-height:1.15}
+      .brand small{font-size:8px;letter-spacing:.16em;text-align:left}
+      .nav-actions{margin-left:auto;gap:6px;flex-wrap:nowrap}
+      .nav-actions .iconbtn{min-height:42px;padding:10px 11px;font-size:11px;white-space:nowrap}
+      .menu{display:inline-flex;align-items:center;justify-content:center;min-width:42px}
+      nav[style*="display: flex"]{position:absolute;top:100%;left:0;right:0;z-index:20;display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #49372b18}
+      nav[style*="display: flex"] a{padding:14px 8px;border-bottom:1px solid var(--line);font-size:13px}
+      .hero-copy{padding:52px 22px}
+      .hero-image{min-height:280px}
+      .wrap{padding:52px 18px}
+      .shopbar{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+      .shopbar .search{grid-column:1/-1;min-width:0}
+      .shopbar select.field{width:100%;min-width:0}
+      .product{min-width:0}
+      .product-actions{flex-wrap:wrap}
+      .product-actions .smallbtn{min-height:42px}
+      .modal{padding:10px;align-items:flex-end}
+      .modalbox{max-height:92dvh;overflow-y:auto;padding:20px 15px;border-radius:12px 12px 0 0}
+      .detail{grid-template-columns:1fr;gap:15px}
+      .detail h2{font-size:25px}
+      .detail img{max-height:300px;object-fit:contain}
+      .btn,.smallbtn,.iconbtn{min-height:42px}
+      .admin-preview{padding:0!important}
+      .admin-shell{min-height:100dvh}
+      .admin-main{min-width:0;overflow-wrap:anywhere}
+      .admin-top{gap:12px}
+      .admin-actions{flex-wrap:wrap}
+      .admin-nav{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+      .admin-nav button{min-height:42px}
+      .admin-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .admin-detail{padding:15px}
+      #admin-product-form{grid-template-columns:1fr!important}
+      #admin-product-form>label,#admin-product-form>fieldset,#admin-product-form>button{grid-column:1/-1}
+      #admin-product-form input,#admin-product-form textarea{max-width:100%;font-size:16px}
+    }
+    @media(max-width:520px){
+      .topline{font-size:9px;letter-spacing:.08em;padding:8px 10px}
+      .nav{padding:10px 12px;gap:8px}
+      .brand{max-width:155px;font-size:15px}
+      .brand small{font-size:7px;letter-spacing:.1em}
+      .nav-actions{gap:5px}
+      .nav-actions .iconbtn{font-size:10px;padding:9px 8px;min-height:40px}
+      .nav-actions .iconbtn[onclick*="scrollIntoView"]{display:none}
+      .hero-copy{padding:42px 18px}
+      h1{font-size:clamp(37px,10vw,52px)}
+      .hero p{font-size:14px}
+      .hero-image{min-height:235px}
+      .sectionhead{margin-bottom:25px}
+      .sectionhead h2{font-size:30px}
+      .wrap{padding:42px 14px}
+      .categories{gap:9px}
+      .category{min-height:145px;padding:11px}
+      .category span{font-size:16px}
+      .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .product-info{padding:9px}
+      .product h3{font-size:14px;line-height:1.3}
+      .product .tag{font-size:8px}
+      .price{font-size:13px}
+      .product-actions{flex-direction:column;gap:6px;margin-top:10px}
+      .smallbtn{width:100%;font-size:10px;padding:10px 5px}
+      .shopbar{grid-template-columns:1fr 1fr}
+      .shopbar .field{font-size:16px;min-width:0}
+      .steps{gap:12px}
+      .step{padding:20px 14px}
+      .aboutimg{height:260px}
+      .about h2,.contact-copy h2{font-size:32px}
+      .foot{gap:18px}
+      .modalbox{padding:20px 13px}
+      .cartline{gap:10px;font-size:12px}
+      .admin-main{padding:16px 11px}
+      .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .admin-stat,.admin-panel{padding:13px}
+      .admin-stat strong{font-size:21px}
+      .admin-info-grid{grid-template-columns:1fr}
+      .admin-table{min-width:560px}
+      .admin-detail-head{align-items:flex-start;flex-wrap:wrap}
+      .admin-detail h2{font-size:20px}
+      .admin-preview-launch{margin:10px}
+    }
+    @media(max-width:360px){
+      .brand{max-width:125px;font-size:13px}
+      .nav-actions .iconbtn{padding:8px 6px;font-size:9px}
+      .products{grid-template-columns:1fr}
+      .product-actions{flex-direction:row}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
   <button class="admin-preview-launch" onclick="openAdminPreview()">Aperçu espace privé</button>
   <div class="admin-preview" id="admin-preview">
     <div class="admin-shell">
