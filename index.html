@@ -113,13 +113,13 @@
     ];
     let cart=[];
     const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+    // Articles ajoutés depuis l’espace privé : chargés avant le rendu de la boutique.
+    let adminAddedProducts=[];
+    try{const saved=JSON.parse(localStorage.getItem('atelier_admin_products')||'[]');if(Array.isArray(saved)){adminAddedProducts=saved;products.push(...saved)}}catch(e){adminAddedProducts=[]}
     function renderCategoryOptions(){
       const select=document.getElementById('category');
       const current=select.value;
-      // Articles ajoutés depuis l'espace privé : conservés dans ce navigateur pour la maquette.
-    let adminAddedProducts=[];
-    try{adminAddedProducts=JSON.parse(localStorage.getItem('atelier_admin_products')||'[]');if(Array.isArray(adminAddedProducts))products.push(...adminAddedProducts);else adminAddedProducts=[];}catch(e){adminAddedProducts=[]}
-    const categories=[...new Set(products.map(p=>p.category))];
+      const categories=[...new Set(products.map(p=>p.category))];
       select.innerHTML='<option value="">Tous les articles</option>'+categories.map(cat=>'<option value="'+cat+'">'+cat+'</option>').join('');
       if(categories.includes(current)) select.value=current;
       document.getElementById('category-cards').innerHTML=categories.map((cat,i)=>{
