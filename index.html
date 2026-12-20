@@ -249,12 +249,12 @@
     function sendCart(){const lines=cart.map(p=>'- '+p.name+' ('+euro(p.price)+') '+(p.option||'')).join('%0D%0A'),payment=document.getElementById('cart-payment')?.value||'Non choisi',total=euro(cart.reduce((sum,p)=>sum+p.price,0));location.href='mailto:contact@votre-boutique.fr?subject=Demande%20de%20commande&body=Bonjour,%0D%0AJe%20souhaite%20commander%20:%0D%0A'+lines+'%0D%0A%0D%0ATotal%20indicatif%20:%20'+encodeURIComponent(total)+'%0D%0AMode%20de%20paiement%20souhaité%20:%20'+encodeURIComponent(payment)+'%0D%0A%0D%0AMerci.'}
     function closeModal(id){document.getElementById(id).classList.remove('open')}
     function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
-    function sendFormByEmail(formId,subject,fields){
+    function sendFormByEmail(formId,subject,fields,recipient='contact@votre-boutique.fr'){
       const form=document.getElementById(formId);if(!form)return;
       form.addEventListener('submit',e=>{
         e.preventDefault();
         const lines=fields.map(([label,id])=>label+' : '+(document.getElementById(id)?.value||'Non renseigné'));
-        location.href='mailto:contact@votre-boutique.fr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+        location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
       });
     }
     sendFormByEmail('contact-form','Demande de contact MAGIE RESINE',[
@@ -262,7 +262,7 @@
     ]);
     sendFormByEmail('custom-form','Demande de création sur mesure MAGIE RESINE',[
       ['Nom et prénom','custom-name'],['E-mail','custom-email'],['Téléphone','custom-phone'],['Type de création','custom-object'],['Couleurs','custom-colors'],['Dimensions','custom-size'],['Inclusions décoratives','custom-inclusions'],['Budget','custom-budget'],['Date / occasion','custom-date'],['Photo inspiration','custom-reference'],['Description du projet','custom-description']
-    ]);
+    ],'Thomas.damestoy@orange.fr');
     renderCategoryOptions();
     renderProducts();
   </script>
