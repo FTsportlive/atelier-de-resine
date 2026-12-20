@@ -249,20 +249,50 @@
     function sendCart(){const lines=cart.map(p=>'- '+p.name+' ('+euro(p.price)+') '+(p.option||'')).join('%0D%0A'),payment=document.getElementById('cart-payment')?.value||'Non choisi',total=euro(cart.reduce((sum,p)=>sum+p.price,0));location.href='mailto:contact@votre-boutique.fr?subject=Demande%20de%20commande&body=Bonjour,%0D%0AJe%20souhaite%20commander%20:%0D%0A'+lines+'%0D%0A%0D%0ATotal%20indicatif%20:%20'+encodeURIComponent(total)+'%0D%0AMode%20de%20paiement%20souhaité%20:%20'+encodeURIComponent(payment)+'%0D%0A%0D%0AMerci.'}
     function closeModal(id){document.getElementById(id).classList.remove('open')}
     function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
-    function sendFormByEmail(formId,subject,fields,recipient='contact@votre-boutique.fr'){
+    const SUPABASE_URL='https://jueqohzdvuspqobsliqh.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ZSwAU1K3rixPyMvg9P_Tiw_aVAQWIFN';
+    async function sendFormByEmail(formId,subject,fields,recipient=null,formType='contact'){
       const form=document.getElementById(formId);if(!form)return;
-      form.addEventListener('submit',e=>{
+      form.addEventListener('submit',async e=>{
         e.preventDefault();
-        const lines=fields.map(([label,id])=>label+' : '+(document.getElementById(id)?.value||'Non renseigné'));
-        location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+        const submit=form.querySelector('button[type="submit"]');
+        const original=submit?.textContent;
+        if(submit){submit.disabled=true;submit.textContent='Enregistrement…'}
+        const values=Object.fromEntries(fields.map(([label,id])=>[id,document.getElementById(id)?.value?.trim()||'']));
+        const fullName=values['custom-name']||values.name||'';
+        const email=values['custom-email']||values.email||'';
+        const phone=values['custom-phone']||values.phone||'';
+        const message=values['custom-description']||values.message||'';
+        const detailLabels=Object.fromEntries(fields.filter(([label,id])=>![ 'custom-name','name','custom-email','email','custom-phone','phone','custom-description','message'].includes(id)).map(([label,id])=>[label,values[id]]));
+        const payload={form_type:formType,full_name:fullName,email,phone,subject:values.subject||subject,message,details:detailLabels,consent:true};
+        try{
+          const response=await fetch(SUPABASE_URL+'/rest/v1/contact_messages',{
+            method:'POST',
+            headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY,'Prefer':'return=minimal'},
+            body:JSON.stringify(payload)
+          });
+          if(!response.ok){const detail=await response.text();throw new Error(detail||'Erreur '+response.status)}
+          form.reset();
+          const notice=form.nextElementSibling;
+          if(notice)notice.textContent='Merci ! Votre demande a bien été enregistrée. MAGIE RÉSINE pourra la retrouver pour vous répondre.';
+          if(recipient){
+            const lines=fields.map(([label,id])=>label+' : '+(values[id]||'Non renseigné'));
+            window.location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\\n'));
+          }
+        }catch(error){
+          console.error('Enregistrement du formulaire impossible',error);
+          const notice=form.nextElementSibling;
+          if(notice)notice.textContent='Votre demande n’a pas pu être enregistrée. Vérifiez votre connexion puis réessayez.';
+          else alert('Impossible d’enregistrer votre demande. Réessayez.');
+        }finally{if(submit){submit.disabled=false;submit.textContent=original||'Envoyer'}}
       });
     }
     sendFormByEmail('contact-form','Demande de contact MAGIE RESINE',[
       ['Nom et prénom','name'],['E-mail','email'],['Téléphone','phone'],['Moyen de réponse préféré','preferred-contact'],['Motif','subject'],['Article concerné','product-choice'],['Numéro de commande','order-reference'],['Ville','contact-city'],['Adresse postale','contact-address'],['Message','message']
-    ]);
+    ],null,'contact');
     sendFormByEmail('custom-form','Demande de création sur mesure MAGIE RESINE',[
       ['Nom et prénom','custom-name'],['E-mail','custom-email'],['Téléphone','custom-phone'],['Type de création','custom-object'],['Couleurs','custom-colors'],['Dimensions','custom-size'],['Inclusions décoratives','custom-inclusions'],['Budget','custom-budget'],['Date / occasion','custom-date'],['Photo inspiration','custom-reference'],['Description du projet','custom-description']
-    ],'Thomas.damestoy@orange.fr');
+    ],'Thomas.damestoy@orange.fr','surmesure');
     renderCategoryOptions();
     renderProducts();
   </script>
