@@ -397,35 +397,7 @@
       const o=demoOrders[i], rows=o.items.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+Number(x[2]).toFixed(2)+' €</td><td>'+Number(x[1]*x[2]).toFixed(2)+' €</td></tr>').join('');
       const last4=(o.cardLast4&&/^\\d{4}$/.test(o.cardLast4))?'•••• '+o.cardLast4:'Non communiqué';
       const paid=String(o.paymentStatus||'').toLowerCase()==='payé';
-      const html='<!doctype html><html lang="fr"><meta charset="utf-8"><title>Facture '+o.id+'</title><style>body{font:14px Arial,sans-serif;color:#302923;max-width:850px;margin:40px auto;padding:20px}h1{font:normal 30px Georgia}h2{font-size:16px;margin-top:28px}header{display:flex;justify-content:space-between;gap:25px}small{color:#786b62}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}th{background:#f8f5f0}.total{text-align:right;font-size:19px;margin-top:20px}.stamp{padding:12px;background:#f8f5f0;margin:20px 0;font-weight:bold}.muted{color:#786b62;font-size:12px;line-height:1.6}@media print{button{display:none}}</style><body><header><div><h1>MAGIE RÉSINE</h1><b>Facture</b><p class="muted">Adresse professionnelle : à compléter<br>SIREN/SIRET : à compléter<br>TVA intracommunautaire : le cas échéant, à compléter<br>E-mail / téléphone : à compléter</p></div><div><h2>FACTURE '+o.id+'</h2><p>Date : '+o.date+'<br>Référence commande : '+o.id+'</p></div></header><div class="stamp">'+(paid?'FACTURE PAYÉE — paiement confirmé':'DOCUMENT DE DÉMONSTRATION — NON PAYÉ / À CONFIRMER')+'</div><h2>Facturé à</h2><p>'+o.name+'<br>'+o.email+'<br>'+o.phone+'<br>'+o.address+'</p><h2>Détail des articles</h2><table><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total"><b>Total à payer : '+Number(o.total).toFixed(2)+' €</b></p><h2>Paiement</h2><p>Moyen de paiement : '+(o.paymentMethod||'Non renseigné')+'<br>Carte : '+last4+'<br>Statut : '+(o.paymentStatus||'Non confirmé')+'</p><h2>Informations complémentaires</h2><p>Statut de commande : '+o.status+'<br>Note : '+(o.note||'Aucune')+'</p><p class="muted">Les quatre derniers chiffres sont une information indicative fournie par le prestataire de paiement. Le numéro complet de carte et le cryptogramme ne sont jamais enregistrés sur cette boutique. Les informations légales du vendeur doivent être complétées avant l’émission de factures définitives.</p><button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
-  <style>
-    main [data-page]{display:none}
-    main [data-page].page-visible{display:block}
-    nav a.active{color:var(--gold);font-weight:700}
-  </style>
-  <script>
-    function showPage(page, targetId){
-      const valid=['accueil','boutique','surmesure','atelier','contact'];
-      if(!valid.includes(page))page='accueil';
-      document.querySelectorAll('main [data-page]').forEach(section=>section.classList.toggle('page-visible',section.dataset.page===page));
-      document.querySelectorAll('nav [data-page-link]').forEach(link=>link.classList.toggle('active',link.dataset.pageLink===page));
-      const nav=document.querySelector('header nav');if(nav&&window.innerWidth<=760)nav.style.display='none';
-      if(targetId){const target=document.getElementById(targetId);if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),30);}
-      else window.scrollTo({top:0,behavior:'smooth'});
-      if(history.replaceState){const link=document.querySelector('nav [data-page-link="'+page+'"]');if(link)history.replaceState(null,'',link.getAttribute('href'));}
-    }
-    document.addEventListener('click',function(event){
-      const link=event.target.closest('a[href^="#"]');if(!link)return;
-      const id=decodeURIComponent(link.getAttribute('href').slice(1));const target=document.getElementById(id);if(!target)return;
-      const section=target.closest('main [data-page]');if(!section)return;
-      event.preventDefault();showPage(section.dataset.page,id);
-    });
-    window.addEventListener('DOMContentLoaded',()=>{
-      const id=decodeURIComponent(location.hash.slice(1));const target=id&&document.getElementById(id);const section=target&&target.closest('main [data-page]');
-      showPage(section?section.dataset.page:'accueil',section?id:null);
-    });
-  </script>
-</body></html>';
+      const html='<!doctype html><html lang="fr"><meta charset="utf-8"><title>Facture '+o.id+'</title><style>body{font:14px Arial,sans-serif;color:#302923;max-width:850px;margin:40px auto;padding:20px}h1{font:normal 30px Georgia}h2{font-size:16px;margin-top:28px}header{display:flex;justify-content:space-between;gap:25px}small{color:#786b62}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}th{background:#f8f5f0}.total{text-align:right;font-size:19px;margin-top:20px}.stamp{padding:12px;background:#f8f5f0;margin:20px 0;font-weight:bold}.muted{color:#786b62;font-size:12px;line-height:1.6}@media print{button{display:none}}</style><body><header><div><h1>MAGIE RÉSINE</h1><b>Facture</b><p class="muted">Adresse professionnelle : à compléter<br>SIREN/SIRET : à compléter<br>TVA intracommunautaire : le cas échéant, à compléter<br>E-mail / téléphone : à compléter</p></div><div><h2>FACTURE '+o.id+'</h2><p>Date : '+o.date+'<br>Référence commande : '+o.id+'</p></div></header><div class="stamp">'+(paid?'FACTURE PAYÉE — paiement confirmé':'DOCUMENT DE DÉMONSTRATION — NON PAYÉ / À CONFIRMER')+'</div><h2>Facturé à</h2><p>'+o.name+'<br>'+o.email+'<br>'+o.phone+'<br>'+o.address+'</p><h2>Détail des articles</h2><table><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total"><b>Total à payer : '+Number(o.total).toFixed(2)+' €</b></p><h2>Paiement</h2><p>Moyen de paiement : '+(o.paymentMethod||'Non renseigné')+'<br>Carte : '+last4+'<br>Statut : '+(o.paymentStatus||'Non confirmé')+'</p><h2>Informations complémentaires</h2><p>Statut de commande : '+o.status+'<br>Note : '+(o.note||'Aucune')+'</p><p class="muted">Les quatre derniers chiffres sont une information indicative fournie par le prestataire de paiement. Le numéro complet de carte et le cryptogramme ne sont jamais enregistrés sur cette boutique. Les informations légales du vendeur doivent être complétées avant l’émission de factures définitives.</p><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></body></html>';
       const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer la facture.');return}w.document.open();w.document.write(html);w.document.close();
     }
     function adminMessagesHtml(){return '<div class="admin-message"><strong>Question sur un plateau marbré — Sophie L.</strong><small>18 décembre 2026 · Question sur un article</small><p>Bonjour, est-il possible de choisir une finition plus claire ? Merci !</p></div><div class="admin-message"><strong>Demande de création personnalisée — Emma R.</strong><small>17 décembre 2026 · Création personnalisée</small><p>Je souhaiterais un vide-poche avec des fleurs séchées et des tons rosés. Pouvez-vous me faire un devis ?</p></div>'}
