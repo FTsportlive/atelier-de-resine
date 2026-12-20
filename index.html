@@ -127,6 +127,21 @@
 
     .account-box{max-width:440px!important}.account-tabs{display:flex;gap:8px;margin:20px 0 16px}.account-tab{flex:1;padding:11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font:12px Arial,sans-serif}.account-tab.active{background:#f4e5f2;border-color:var(--gold);font-weight:bold}.account-form{display:grid;grid-template-columns:1fr;gap:13px}.account-form label{font:12px Arial,sans-serif;color:var(--muted)}.account-form .field{display:block;margin-top:7px}.account-reset{border:0;background:none;color:#80527f;text-decoration:underline;cursor:pointer;margin-top:15px;font:12px Arial,sans-serif}.account-box #account-feedback:empty{display:none}
 
+
+    /* Thèmes événementiels activés uniquement le jour de la fête */
+    body[data-event-theme="valentine"]{--ink:#6d2148;--muted:#80546a;--cream:#fff0f5;--sand:#f2c5d8;--gold:#d44f87;--line:#f0cddd;background:#fff7fa}
+    body[data-event-theme="mothers"]{--ink:#365d4a;--muted:#617b6b;--cream:#eff8ef;--sand:#c9e5cc;--gold:#6eaa78;--line:#d5e8d6;background:#f8fff8}
+    body[data-event-theme="fathers"]{--ink:#24445e;--muted:#587084;--cream:#edf5fb;--sand:#b9d5e8;--gold:#4c91b8;--line:#d2e3ef;background:#f7fbff}
+    body[data-event-theme="bastille"]{--ink:#253c70;--muted:#5e6680;--cream:#f1f4ff;--sand:#d5dff5;--gold:#d34b5b;--line:#dce1f0;background:#fff}
+    body[data-event-theme="christmas"]{--ink:#174b3a;--muted:#587568;--cream:#eef8f0;--sand:#c9e2d0;--gold:#bd3e4c;--line:#d6e8da;background:#f7fff9}
+    body[data-event-theme="newyear"]{--ink:#34304f;--muted:#6b6684;--cream:#f5f1ff;--sand:#ded5f5;--gold:#c49a43;--line:#e4ddf2;background:#fcfaff}
+    body[data-event-theme] .topline{background:linear-gradient(90deg,var(--ink),var(--gold),var(--ink))}
+    body[data-event-theme] header{background:color-mix(in srgb,var(--cream) 94%,white);border-bottom-color:var(--line)}
+    body[data-event-theme] .hero{background:linear-gradient(120deg,var(--cream),var(--sand))}
+    body[data-event-theme] .about{background:linear-gradient(120deg,var(--cream),var(--sand))}
+    body[data-event-theme] .btn,body[data-event-theme] .smallbtn.primary{background:linear-gradient(110deg,var(--ink),var(--gold));border-color:var(--ink)}
+    body[data-event-theme] footer{background:linear-gradient(115deg,var(--ink),var(--gold))}
+    body[data-event-theme] .notice{background:var(--cream);border-left-color:var(--gold)}
     .event-announcement{display:none;background:linear-gradient(100deg,#49304f,#80527f,#b66e91);color:#fff;text-align:center;padding:11px 16px;font:12px/1.6 Arial,sans-serif;letter-spacing:.02em}
     .event-announcement strong{font-weight:700}
     .event-announcement a{color:#fff;text-decoration:underline;text-underline-offset:3px}
@@ -551,6 +566,7 @@
           {name:'Saint-Valentin',date:new Date(year,1,14),emoji:'💕'},
           {name:'Fête des mères',date:mothers,emoji:'💐'},
           {name:'Fête des pères',date:thirdSunday(year,5),emoji:'👔'},
+          {name:'14 juillet',date:new Date(year,6,14),emoji:'🇫🇷'},
           {name:'Noël',date:new Date(year,11,25),emoji:'🎄'},
           {name:'Jour de l’An',date:new Date(year+1,0,1),emoji:'🎉'}
         ];
@@ -558,6 +574,10 @@
       function updateEventAnnouncement(){
         const banner=document.getElementById('event-announcement');if(!banner)return;
         const now=new Date();now.setHours(0,0,0,0);
+        const todayEvents=[...getFrenchEvents(now.getFullYear()),...getFrenchEvents(now.getFullYear()-1)];
+        const today=todayEvents.find(e=>e.date.getFullYear()===now.getFullYear()&&e.date.getMonth()===now.getMonth()&&e.date.getDate()===now.getDate());
+        const themes={'Saint-Valentin':'valentine','Fête des mères':'mothers','Fête des pères':'fathers','14 juillet':'bastille','Noël':'christmas','Jour de l’An':'newyear'};
+        if(today)document.body.dataset.eventTheme=themes[today.name]||'';else delete document.body.dataset.eventTheme;
         const events=[...getFrenchEvents(now.getFullYear()),...getFrenchEvents(now.getFullYear()+1)];
         const upcoming=events.filter(e=>{const days=Math.round((e.date-now)/86400000);return days>=0&&days<=7;}).sort((a,b)=>a.date-b.date)[0];
         if(!upcoming){banner.style.display='none';return}
