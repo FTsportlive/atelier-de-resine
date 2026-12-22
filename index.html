@@ -478,6 +478,21 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+
+<style>
+.admin-pin-lock{display:none;position:fixed;inset:0;z-index:250;background:linear-gradient(135deg,#302440f5,#68466bf5);align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif}.admin-pin-lock.open{display:flex}.admin-pin-card{width:min(100%,360px);padding:30px 24px;background:#fffafd;border:1px solid #e8c6dc;border-radius:18px;text-align:center;box-shadow:0 24px 70px #170e2080}.admin-pin-card h2{font:normal 27px Georgia,serif;color:#49304f;margin:8px 0}.admin-pin-card p{font-size:12px;color:#76677a;line-height:1.6}.admin-pin-dots{display:flex;justify-content:center;gap:14px;margin:22px 0}.admin-pin-dots span{width:13px;height:13px;border:1px solid #b66e91;border-radius:50%;background:transparent}.admin-pin-dots span.filled{background:#80527f}.admin-pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:260px;margin:0 auto}.admin-pin-pad button{height:54px;border:1px solid #eadce9;border-radius:10px;background:#fff;color:#49304f;font-size:20px;cursor:pointer}.admin-pin-pad button:hover{background:#f4e5f2}.admin-pin-error{min-height:20px;color:#a33d63!important;font-weight:bold}.admin-pin-cancel{margin-top:12px;border:0;background:none;color:#80527f;text-decoration:underline;cursor:pointer;font-size:12px}
+</style>
+<div class="admin-pin-lock" id="admin-pin-lock" role="dialog" aria-modal="true" aria-labelledby="admin-pin-title">
+ <div class="admin-pin-card"><div style="font-size:28px">🔒</div><h2 id="admin-pin-title">Espace privé</h2><p>Entrez votre code à 4 chiffres pour accéder à l’administration.</p>
+ <div class="admin-pin-dots" id="admin-pin-dots" aria-label="4 chiffres requis"><span></span><span></span><span></span><span></span></div>
+ <div class="admin-pin-pad">
+  <button type="button" onclick="adminPinDigit('1')">1</button><button type="button" onclick="adminPinDigit('2')">2</button><button type="button" onclick="adminPinDigit('3')">3</button>
+  <button type="button" onclick="adminPinDigit('4')">4</button><button type="button" onclick="adminPinDigit('5')">5</button><button type="button" onclick="adminPinDigit('6')">6</button>
+  <button type="button" onclick="adminPinDigit('7')">7</button><button type="button" onclick="adminPinDigit('8')">8</button><button type="button" onclick="adminPinDigit('9')">9</button>
+  <button type="button" onclick="adminPinClear()">⌫</button><button type="button" onclick="adminPinDigit('0')">0</button><button type="button" onclick="adminPinClear(true)">C</button>
+ </div><p class="admin-pin-error" id="admin-pin-error" aria-live="polite"></p><button class="admin-pin-cancel" type="button" onclick="closeAdminPin()">Retour à la boutique</button>
+ </div>
+</div>
   <button class="admin-preview-launch" onclick="openAdminPreview()">Aperçu espace privé</button>
   <div class="admin-preview" id="admin-preview">
     <div class="admin-shell">
@@ -520,7 +535,12 @@
       });
     }catch(error){console.warn('Impossible de restaurer les suivis enregistrés.',error);}
 
-    function openAdminPreview(){document.getElementById('admin-preview').classList.add('open');adminTab('dashboard',document.querySelector('.admin-nav button'))}
+    let adminPinEntry='';
+    function renderAdminPin(){document.querySelectorAll('#admin-pin-dots span').forEach((dot,i)=>dot.classList.toggle('filled',i<adminPinEntry.length));}
+    function openAdminPreview(){adminPinEntry='';renderAdminPin();document.getElementById('admin-pin-error').textContent='';document.getElementById('admin-pin-lock').classList.add('open');}
+    function adminPinDigit(digit){if(adminPinEntry.length>=4)return;adminPinEntry+=digit;renderAdminPin();if(adminPinEntry.length===4){if(adminPinEntry==='2005'){document.getElementById('admin-pin-lock').classList.remove('open');document.getElementById('admin-preview').classList.add('open');adminTab('dashboard',document.querySelector('.admin-nav button'));adminPinEntry='';renderAdminPin();}else{document.getElementById('admin-pin-error').textContent='Code incorrect. Réessayez.';adminPinEntry='';renderAdminPin();}}}
+    function adminPinClear(all){adminPinEntry=all?'':adminPinEntry.slice(0,-1);document.getElementById('admin-pin-error').textContent='';renderAdminPin();}
+    function closeAdminPin(){document.getElementById('admin-pin-lock').classList.remove('open');adminPinEntry='';renderAdminPin();}
     function closeAdminPreview(){document.getElementById('admin-preview').classList.remove('open')}
     function adminTab(tab,btn){document.querySelectorAll('.admin-nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');const title={dashboard:"Vue d'ensemble",orders:"Toutes les commandes",parcels:"Colis & expéditions",contacts:"Contacts",custom:"Demandes sur mesure",catalog:"Produits",announcements:"Annonces"};document.getElementById('admin-title').textContent=title[tab];const el=document.getElementById('admin-content');if(tab==='dashboard'){el.innerHTML='<div class="admin-stats"><div class="admin-stat"><small>Commandes reçues</small><strong>3</strong><em>Exemples de démonstration</em></div><div class="admin-stat"><small>À traiter</small><strong>1</strong><em>En attente de validation</em></div><div class="admin-stat"><small>En fabrication</small><strong>1</strong><em>En cours à l’atelier</em></div><div class="admin-stat"><small>Chiffre indicatif</small><strong>113 €</strong><em>Total des exemples</em></div></div>'+adminOrderTable()+'<div class="admin-grid" style="margin-top:16px"><section class="admin-panel"><h2>Dernières demandes</h2>'+adminMessagesHtml()+'</section><section class="admin-panel"><h2>À ne pas oublier</h2><p style="font-size:12px;line-height:1.8;color:#786b62">• Confirmer la commande AR-2026-014<br>• Préparer les dessous de verre de Julie<br>• Ajouter le suivi du colis de Léa</p></section></div><div id="admin-order-detail" class="admin-detail"></div>'}else if(tab==='orders'){el.innerHTML=adminOrderTable()+'<div id="admin-order-detail" class="admin-detail"></div>'}else if(tab==='parcels'){el.innerHTML=adminParcelsHtml()}else if(tab==='contacts'||tab==='custom'){el.innerHTML='<div class="admin-panel"><h2>'+(tab==='contacts'?'Demandes de contact':'Demandes sur mesure')+'</h2><p>Les demandes sont enregistrées dans la base sécurisée. La consultation sera activée avec la connexion administrateur.</p></div>'}else if(tab==='announcements'){el.innerHTML=adminAnnouncementsHtml()}else{el.innerHTML=adminCatalogHtml()}} 
     const announcementDefaults={promotions:false,upcoming:false,holidays:false,promoText:'Découvrez nos promotions du moment !',upcomingText:'De nouvelles créations arrivent bientôt dans nos catégories !'};
