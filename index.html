@@ -698,6 +698,9 @@
       if(!['accueil','boutique','personnalisation','apropos','contact'].includes(id))setTimeout(()=>target.scrollIntoView({behavior:'smooth'}),30);
     });
     window.addEventListener('DOMContentLoaded',()=>{
+      // L’espace équipe est initialisé par le gestionnaire sécurisé de démonstration ci-dessus.
+      // Ne pas remplacer #equipe par #accueil avant la fin de la restauration de session.
+      if(location.hash==='#equipe')return;
       const requested=decodeURIComponent(location.hash.slice(1));
       const target=document.getElementById(requested);
       const section=target&&target.closest('main [data-page]');
