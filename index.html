@@ -220,21 +220,19 @@
   @media(max-width:520px){.brand-wording{font-size:17px}.brand-emblem{width:34px;height:34px;flex-basis:34px}.footer-logo-large b{font-size:20px}}
 
   /* Écran d’accueil pendant le chargement */
-  #resin-loader{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fffafd 0%,#f4e7f3 48%,#dfc9e2 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
-  #resin-loader::before,#resin-loader::after{content:"";position:absolute;width:72vmax;height:72vmax;border-radius:42% 58% 63% 37% / 43% 42% 58% 57%;background:linear-gradient(135deg,#ffffff88,#c78bad30 45%,#80527f22);filter:blur(2px);animation:loader-liquid 11s ease-in-out infinite alternate}
-  #resin-loader::after{width:55vmax;height:55vmax;background:linear-gradient(145deg,#fff9ff66,#d7b4df55,#b66e9130);animation-duration:15s;animation-direction:alternate-reverse}
+  #resin-loader{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#f7d8ed 0%,#a94f86 42%,#421d4d 76%,#211024 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+  #resin-loader::before,#resin-loader::after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(3px);animation:loader-liquid 12s ease-in-out infinite alternate}
+  #resin-loader::before{inset:-35%;background:radial-gradient(ellipse at 22% 30%,#f6c2df88 0%,transparent 35%),radial-gradient(ellipse at 75% 68%,#d99a3f66 0%,transparent 32%),radial-gradient(ellipse at 52% 48%,#8d3c8b55 0%,transparent 58%)}
+  #resin-loader::after{inset:-20%;border:2px solid #e8bd6555;box-shadow:inset 0 0 90px #e9b65b20,0 0 80px #dca14a22;animation-duration:17s;animation-direction:alternate-reverse}
   #resin-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-  .resin-loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;padding:24px}
-  .resin-loader-mark{width:112px;height:112px;display:grid;place-items:center;border:1px solid #ffffffc9;border-radius:32px;background:linear-gradient(145deg,#ffffffb8,#e8d2e999);box-shadow:0 18px 48px #80527f25,inset 0 1px 0 #fff;backdrop-filter:blur(12px);animation:loader-float 2.8s ease-in-out infinite}
+  .resin-loader-content{position:relative;z-index:1;display:grid;place-items:center;width:100%;height:100%;padding:clamp(12px,3vw,42px)}
+  .resin-loader-mark{width:min(94vw,1500px);height:min(88vh,850px);display:grid;place-items:center;overflow:hidden;border:0;border-radius:22px;background:linear-gradient(135deg,#6b2c68aa,#dca14a44,#f2c5dc66);box-shadow:0 24px 90px #16091c88,0 0 0 1px #eac47755,inset 0 0 45px #f4d18c22;backdrop-filter:blur(8px);animation:none}
+  .resin-loader-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit;filter:drop-shadow(0 10px 24px #210c2b55)}
   .resin-loader-mark svg{width:65px;height:65px;filter:drop-shadow(0 5px 8px #80527f35)}
-  .resin-loader-title{font:normal 23px Georgia,serif;letter-spacing:.16em;color:#49304f}
-  .resin-loader-subtitle{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#80527f}
-  .resin-loader-track{width:150px;height:3px;margin-top:8px;overflow:hidden;border-radius:9px;background:#80527f24}
-  .resin-loader-track span{display:block;width:45%;height:100%;border-radius:9px;background:linear-gradient(90deg,#80527f,#d69aba);animation:loader-progress 1.25s ease-in-out infinite}
-  @keyframes loader-liquid{from{transform:translate(-8%,-5%) rotate(0deg) scale(.9)}to{transform:translate(8%,7%) rotate(35deg) scale(1.12)}}
-  @keyframes loader-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-  @keyframes loader-progress{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
-  @media(prefers-reduced-motion:reduce){#resin-loader::before,#resin-loader::after,.resin-loader-mark,.resin-loader-track span{animation:none!important}}
+  .resin-loader-title,.resin-loader-subtitle,.resin-loader-track{display:none!important}
+  @keyframes loader-liquid{from{transform:translate(-5%,-4%) rotate(0deg) scale(.92)}to{transform:translate(5%,5%) rotate(18deg) scale(1.08)}}
+  @media(max-width:600px){.resin-loader-content{padding:10px}.resin-loader-mark{width:96vw;height:82vh;border-radius:14px}}
+  @media(prefers-reduced-motion:reduce){#resin-loader::before,#resin-loader::after,.resin-loader-mark{animation:none!important}}
 </style>
 </head>
 <body>
