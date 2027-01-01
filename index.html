@@ -284,7 +284,58 @@
     @keyframes navColorFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}\n    @keyframes navShimmer{0%{transform:translateX(-12%) rotate(-5deg);opacity:.55}50%{transform:translateX(12%) rotate(5deg);opacity:1}100%{transform:translateX(-12%) rotate(-5deg);opacity:.55}}\n    @media(max-width:1000px){header .nav{min-height:76px;padding:10px 16px;flex-wrap:wrap;gap:12px}header nav{order:3;width:100%;display:none;flex-direction:column;align-items:stretch;padding:8px 0 12px}header nav a{padding:12px 15px}header .nav-actions{margin-left:auto;gap:6px}header .iconbtn{padding:8px 10px}}
     @media(max-width:600px){header .brand{font-size:18px}header .brand small{font-size:8px}header .nav-actions .iconbtn:not(.menu){font-size:9px;padding:7px 8px}}
 </style>
-<style>.modal.empty-cart .modalbox{max-width:390px;text-align:center;padding:34px 28px;border-radius:12px}.modal.empty-cart .modalbox h2{font-size:23px;letter-spacing:.08em;color:var(--ink);margin:8px 0 18px}.empty-cart-message{font:13px/1.7 Arial,sans-serif;color:var(--muted)}.empty-cart-message .empty-cart-title{font:normal 21px Georgia,serif;color:var(--ink);margin:0 0 8px}.empty-cart-message .btn{margin-top:12px}
+<style>
+/* Panier vide : fenêtre claire, hiérarchie nette et finitions premium */
+.modal.empty-cart{align-items:center;justify-content:center;padding:18px;background:rgba(35,22,40,.58);backdrop-filter:blur(5px)}
+.modal.empty-cart .modalbox{
+  position:relative;box-sizing:border-box;width:min(100%,480px);max-width:480px;
+  padding:42px 34px 34px;text-align:center;overflow:hidden;
+  border:1px solid #d8b15c;border-radius:20px;
+  background:linear-gradient(145deg,#fff 0%,#fffafd 68%,#fff3f8 100%);
+  box-shadow:0 24px 70px rgba(30,18,35,.28),0 0 0 5px rgba(216,177,92,.10);
+}
+.modal.empty-cart .modalbox::before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,#d98ab5,#80517f,#d8b15c,#efbfd7);
+}
+.modal.empty-cart .modalbox::after{
+  content:"";position:absolute;left:-75px;bottom:-105px;width:210px;height:210px;
+  border-radius:50%;background:radial-gradient(circle,rgba(218,151,192,.13),transparent 68%);
+  pointer-events:none;
+}
+.modal.empty-cart .close{
+  position:absolute;right:17px;top:16px;width:34px;height:34px;
+  border:1px solid #ead8e6;border-radius:50%;background:#fff;color:#65436d;
+  font-size:21px;line-height:1;cursor:pointer;transition:.2s;
+}
+.modal.empty-cart .close:hover{background:#f8eaf3;border-color:#d6ad56;transform:rotate(90deg)}
+.modal.empty-cart .modalbox h2{
+  position:relative;color:#51345d;font:600 27px/1.2 Georgia,serif;
+  letter-spacing:.045em;margin:8px 0 17px;
+}
+.empty-cart-message{
+  position:relative;color:#756a78;font:14px/1.75 Arial,sans-serif;
+  max-width:340px;margin:0 auto;
+}
+.empty-cart-message .empty-cart-title{
+  color:#51345d;font:normal 25px/1.3 Georgia,serif;
+  letter-spacing:0;margin:0 0 10px;
+}
+.empty-cart-message .btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:220px;min-height:48px;margin:22px auto 0;padding:13px 22px;
+  border:1px solid #d8b15c;border-radius:9px;
+  background:linear-gradient(105deg,#51345d 0%,#80517f 55%,#c49a43 100%);
+  color:#fff;font:700 11px Arial,sans-serif;letter-spacing:.10em;
+  box-shadow:0 8px 20px rgba(81,52,93,.2);transition:transform .2s,filter .2s;
+}
+.empty-cart-message .btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+@media(max-width:520px){
+  .modal.empty-cart{padding:14px}
+  .modal.empty-cart .modalbox{padding:38px 20px 28px;border-radius:16px}
+  .modal.empty-cart .modalbox h2{font-size:24px}
+  .empty-cart-message .empty-cart-title{font-size:22px}
+}
 </style>
 <style>
 /* Espace client : présentation élégante et structurée */
