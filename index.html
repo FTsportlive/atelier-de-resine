@@ -211,6 +211,19 @@
     #boutique .smallbtn{border-radius:8px;border-color:#80527f}
     #boutique .smallbtn.primary{background:linear-gradient(110deg,#49304f,#80527f);border-color:#65436d}
     @media(max-width:650px){#boutique{padding-top:38px;padding-bottom:48px}#boutique>.sectionhead{padding:25px 18px;margin-bottom:28px}#boutique #univers{padding:22px 14px}#boutique .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#boutique .category{min-height:170px;padding:15px}#boutique .category span{font-size:17px}#boutique .shopbar{padding:12px}#boutique .shopbar .field,#boutique .shopbar select.field{width:100%;min-width:0}#boutique .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#boutique .product-info{padding:12px}#boutique .product-actions{flex-direction:column}}
+
+    /* Catégories boutique : grille compacte, régulière et facile à parcourir */
+    #boutique #univers{padding:24px 24px 26px;margin-bottom:28px;border-radius:18px}
+    #boutique #univers .sectionhead{margin-bottom:20px}
+    #boutique #univers .sectionhead h2{font-size:clamp(25px,2.6vw,32px);margin:8px 0}
+    #boutique #univers .sectionhead .eyebrow{font-size:10px;letter-spacing:.2em}
+    #boutique .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+    #boutique .category{min-height:154px;height:154px;padding:16px;border-radius:12px}
+    #boutique .category:before{background:linear-gradient(0deg,rgba(38,20,43,.78),rgba(55,30,58,.08) 78%),var(--photo) center/cover}
+    #boutique .category span{font-size:17px;line-height:1.2}
+    #boutique .category:hover{transform:translateY(-3px)}
+    @media(max-width:900px){#boutique .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#boutique .category{height:145px;min-height:145px}}
+    @media(max-width:600px){#boutique #univers{padding:20px 14px}#boutique .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#boutique .category{height:128px;min-height:128px;padding:12px}#boutique .category span{font-size:15px}}
 </style>
 <style>.modal.empty-cart .modalbox{max-width:390px;text-align:center;padding:34px 28px;border-radius:12px}.modal.empty-cart .modalbox h2{font-size:23px;letter-spacing:.08em;color:var(--ink);margin:8px 0 18px}.empty-cart-message{font:13px/1.7 Arial,sans-serif;color:var(--muted)}.empty-cart-message .empty-cart-title{font:normal 21px Georgia,serif;color:var(--ink);margin:0 0 8px}.empty-cart-message .btn{margin-top:12px}
 </style>
