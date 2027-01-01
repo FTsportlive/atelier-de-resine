@@ -286,6 +286,73 @@
 </style>
 <style>.modal.empty-cart .modalbox{max-width:390px;text-align:center;padding:34px 28px;border-radius:12px}.modal.empty-cart .modalbox h2{font-size:23px;letter-spacing:.08em;color:var(--ink);margin:8px 0 18px}.empty-cart-message{font:13px/1.7 Arial,sans-serif;color:var(--muted)}.empty-cart-message .empty-cart-title{font:normal 21px Georgia,serif;color:var(--ink);margin:0 0 8px}.empty-cart-message .btn{margin-top:12px}
 </style>
+<style>
+/* Espace client : présentation élégante et structurée */
+#account-modal .account-box{
+  position:relative;max-width:480px!important;width:min( calc(100% - 28px),480px);
+  padding:34px 32px 30px;border:1px solid #e8c879;border-radius:20px;
+  background:linear-gradient(145deg,#fff 0%,#fffafd 62%,#fff5fa 100%);
+  box-shadow:0 24px 70px rgba(48,25,53,.24),0 0 0 5px rgba(232,200,121,.10);
+  overflow:hidden;
+}
+#account-modal .account-box::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#d98ab5,#8a568d,#d7ad58,#edb5ce);
+}
+#account-modal .account-box>.eyebrow{
+  display:block;margin:4px 42px 10px 0;color:#a77b32;
+  font:700 10px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+}
+#account-modal #account-title{color:#51345d;font-size:30px;line-height:1.15;margin:0 0 10px!important}
+#account-modal #account-intro{margin:0 0 22px;font:13px/1.7 Arial,sans-serif;color:#756a78}
+#account-modal .close{
+  position:absolute;right:20px;top:18px;width:34px;height:34px;
+  border:1px solid #ead8e6;border-radius:50%;background:#fff;color:#65436d;
+  font-size:21px;line-height:1;cursor:pointer;transition:.2s;
+}
+#account-modal .close:hover{background:#f8eaf3;border-color:#d6ad56;transform:rotate(90deg)}
+#account-modal .account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 22px;padding:4px;border-radius:12px;background:#f8f1f7}
+#account-modal .account-tab{
+  min-height:44px;padding:10px 8px;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#65436d;font:600 12px Arial,sans-serif;transition:.2s;
+}
+#account-modal .account-tab.active{
+  color:#fff;background:linear-gradient(110deg,#704276,#9a5c91);
+  border-color:#d9b66b;box-shadow:0 5px 14px rgba(90,48,93,.18);
+}
+#account-modal .account-form{gap:16px}
+#account-modal .account-form label{
+  display:block;color:#55475a;font:600 12px/1.4 Arial,sans-serif;
+}
+#account-modal .account-form .field{
+  width:100%;height:48px;margin-top:8px;padding:0 14px;
+  border:1px solid #e2d8e4;border-radius:9px;background:#fff;
+  color:#35283b;font:14px Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+#account-modal .account-form .field:focus{
+  border-color:#b77ba8;box-shadow:0 0 0 3px rgba(183,123,168,.14);
+}
+#account-modal .account-form .field::placeholder{color:#aaa0ad}
+#account-modal #account-submit,#account-modal #account-reset-submit{
+  width:100%;min-height:48px;margin-top:3px;border:1px solid #d6ad56;border-radius:9px;
+  background:linear-gradient(105deg,#51345d 0%,#80517f 55%,#c49a43 100%);
+  color:#fff;font:700 12px Arial,sans-serif;letter-spacing:.09em;
+  box-shadow:0 7px 18px rgba(81,52,93,.18);transition:transform .2s,filter .2s;
+}
+#account-modal #account-submit:hover,#account-modal #account-reset-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#account-modal .account-reset{
+  display:block;margin:17px auto 0;padding:5px 8px;color:#80527f;
+  font:600 12px Arial,sans-serif;text-decoration:none;
+}
+#account-modal .account-reset:hover{color:#a77b32;text-decoration:underline}
+#account-modal #account-feedback{margin-top:14px}
+@media(max-width:520px){
+  #account-modal .account-box{padding:30px 20px 24px;border-radius:16px}
+  #account-modal #account-title{font-size:27px}
+  #account-modal .account-tabs{gap:6px}
+  #account-modal .account-tab{font-size:11px}
+}
+</style>
 </head>
 <body>
 
