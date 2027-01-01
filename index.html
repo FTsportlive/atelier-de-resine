@@ -152,8 +152,57 @@
   </style>
 <style>.modal.empty-cart .modalbox{max-width:390px;text-align:center;padding:34px 28px;border-radius:12px}.modal.empty-cart .modalbox h2{font-size:23px;letter-spacing:.08em;color:var(--ink);margin:8px 0 18px}.empty-cart-message{font:13px/1.7 Arial,sans-serif;color:var(--muted)}.empty-cart-message .empty-cart-title{font:normal 21px Georgia,serif;color:var(--ink);margin:0 0 8px}.empty-cart-message .btn{margin-top:12px}
 </style>
+<style>
+  /* Écran d’accueil pendant le chargement */
+  #resin-loader{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fffafd 0%,#f4e7f3 48%,#dfc9e2 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+  #resin-loader::before,#resin-loader::after{content:"";position:absolute;width:72vmax;height:72vmax;border-radius:42% 58% 63% 37% / 43% 42% 58% 57%;background:linear-gradient(135deg,#ffffff88,#c78bad30 45%,#80527f22);filter:blur(2px);animation:loader-liquid 11s ease-in-out infinite alternate}
+  #resin-loader::after{width:55vmax;height:55vmax;background:linear-gradient(145deg,#fff9ff66,#d7b4df55,#b66e9130);animation-duration:15s;animation-direction:alternate-reverse}
+  #resin-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .resin-loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;padding:24px}
+  .resin-loader-mark{width:112px;height:112px;display:grid;place-items:center;border:1px solid #ffffffc9;border-radius:32px;background:linear-gradient(145deg,#ffffffb8,#e8d2e999);box-shadow:0 18px 48px #80527f25,inset 0 1px 0 #fff;backdrop-filter:blur(12px);animation:loader-float 2.8s ease-in-out infinite}
+  .resin-loader-mark svg{width:65px;height:65px;filter:drop-shadow(0 5px 8px #80527f35)}
+  .resin-loader-title{font:normal 23px Georgia,serif;letter-spacing:.16em;color:#49304f}
+  .resin-loader-subtitle{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#80527f}
+  .resin-loader-track{width:150px;height:3px;margin-top:8px;overflow:hidden;border-radius:9px;background:#80527f24}
+  .resin-loader-track span{display:block;width:45%;height:100%;border-radius:9px;background:linear-gradient(90deg,#80527f,#d69aba);animation:loader-progress 1.25s ease-in-out infinite}
+  @keyframes loader-liquid{from{transform:translate(-8%,-5%) rotate(0deg) scale(.9)}to{transform:translate(8%,7%) rotate(35deg) scale(1.12)}}
+  @keyframes loader-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes loader-progress{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+  @media(prefers-reduced-motion:reduce){#resin-loader::before,#resin-loader::after,.resin-loader-mark,.resin-loader-track span{animation:none!important}}
+</style>
 </head>
 <body>
+  <div id="resin-loader" role="status" aria-live="polite" aria-label="Chargement de Magie Résine">
+    <div class="resin-loader-content">
+      <div class="resin-loader-mark" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 8C32 21 19 34 19 48a21 21 0 0 0 42 0C61 34 48 21 40 8Z" fill="url(#resinDrop)" stroke="#80527f" stroke-width="1.8"/>
+          <path d="M29 48c1-8 6-14 11-20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+          <circle cx="51" cy="52" r="4" fill="#fff" opacity=".65"/>
+          <defs><linearGradient id="resinDrop" x1="20" y1="13" x2="61" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".48" stop-color="#d9b8df"/><stop offset="1" stop-color="#b66e91"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="resin-loader-title">MAGIE RÉSINE</div>
+      <div class="resin-loader-subtitle">Un instant, la magie prend forme…</div>
+      <div class="resin-loader-track" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const loader=document.getElementById('resin-loader');
+      if(!loader)return;
+      let dismissed=false;
+      function hideLoader(){
+        if(dismissed)return;
+        dismissed=true;
+        loader.classList.add('is-hidden');
+        window.setTimeout(()=>loader.remove(),650);
+      }
+      window.addEventListener('load',()=>window.setTimeout(hideLoader,650),{once:true});
+      window.setTimeout(hideLoader,8000);
+    })();
+  </script>
+
   <div class="topline">CRÉATIONS ARTISANALES • FAITES À LA MAIN AVEC PASSION</div>
   <div id="event-announcement" class="event-announcement" role="status" aria-live="polite"></div>
   <header>
