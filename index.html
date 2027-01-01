@@ -38,7 +38,7 @@
     .step b{color:#b66e91}
     .contact-copy h2{color:#65436d}
     footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,rgba(57,36,64,.72),rgba(145,103,54,.68) 58%,rgba(190,145,57,.70))}
-    footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url("https://github.com/user-attachments/assets/8c13f4fa-e7ad-4be0-ba24-0164213e3b1b") center 54%/100% 100% no-repeat;opacity:.72}
+    footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url("https://github.com/user-attachments/assets/8c13f4fa-e7ad-4be0-ba24-0164213e3b1b") center 52%/cover no-repeat;opacity:.38;filter:saturate(.9)}
 
     .modalbox{border:1px solid #eadce9;border-radius:8px}
     .notice{background:#f8edf7;border-left:3px solid #b66e91}
@@ -168,7 +168,7 @@
     /* Ajustements demandés : emblème à gauche du nom et bande basse dorée sans texte */
     footer{background:linear-gradient(115deg,#49334f 0%,#806044 55%,#c39a48 100%)}
     .footer-brand{display:flex;align-items:center;gap:12px;text-align:left}
-    .footer-brand::before{content:"";display:block!important;flex:0 0 62px;width:62px;height:62px;border-radius:12px;background-image:url("https://github.com/user-attachments/assets/8c13f4fa-e7ad-4be0-ba24-0164213e3b1b");background-size:190px auto;background-position:50% 39%;background-repeat:no-repeat;border:1px solid #e8c878;box-shadow:0 0 18px #f4c85a66}
+.footer-brand::before{display:none!important;content:none!important}
     .footer-brand small{text-align:left!important}
     footer .copyright{height:28px;margin-top:24px;border-top:0;background:linear-gradient(90deg,#9b7438,#d0a64e,#9b7438)}
     #resin-loader::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:22%;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,#9b7438 78%,#c5a052 100%);filter:none;animation:none;mix-blend-mode:normal}
