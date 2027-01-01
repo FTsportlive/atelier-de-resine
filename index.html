@@ -199,6 +199,21 @@
 <style>.modal.empty-cart .modalbox{max-width:390px;text-align:center;padding:34px 28px;border-radius:12px}.modal.empty-cart .modalbox h2{font-size:23px;letter-spacing:.08em;color:var(--ink);margin:8px 0 18px}.empty-cart-message{font:13px/1.7 Arial,sans-serif;color:var(--muted)}.empty-cart-message .empty-cart-title{font:normal 21px Georgia,serif;color:var(--ink);margin:0 0 8px}.empty-cart-message .btn{margin-top:12px}
 </style>
 <style>
+
+  .brand-with-logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .brand-emblem{flex:0 0 39px;width:39px;height:39px;display:grid;place-items:center;border:1.5px solid #d5ad5c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff5fb,#d9b8df 48%,#80527f);color:#fff2b7;font:27px Georgia,serif;text-shadow:0 1px 5px #9a681b;box-shadow:0 3px 12px #80527f30,inset 0 1px 5px #fff}
+  .brand-wording{display:block;font-size:23px;letter-spacing:.04em}
+  .brand-wording small{display:block;text-align:center;font:9px Arial,sans-serif;letter-spacing:.28em;color:var(--gold);margin-top:4px}
+  .footer-brand{margin-bottom:13px}
+  .footer-logo-large{display:flex;align-items:center;gap:12px;margin-top:18px;width:max-content;max-width:100%;padding:10px 15px;border:1px solid #d9b46b;border-radius:13px;background:linear-gradient(135deg,#4b2d53,#754b79 55%,#3b2445);box-shadow:0 7px 22px #1d102b55,inset 0 1px 0 #ffffff35}
+  .footer-logo-large span,.footer-logo-large i{font:23px Georgia,serif;color:#f5d98d;text-shadow:0 0 9px #f4d77f}
+  .footer-logo-large b{font:italic 24px Georgia,serif;letter-spacing:.01em;background:linear-gradient(90deg,#f8e6a8,#fff5d5,#e9b9d7);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .resin-loader-mark{display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:0}
+  .resin-loader-symbol{font:24px Georgia,serif;color:#a87927;line-height:1;text-shadow:0 0 9px #fff}
+  .resin-loader-initials{font:italic 44px Georgia,serif;line-height:1;background:linear-gradient(135deg,#fff1b8,#bd8b35 45%,#f2c9e6);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 8px #80527f33}
+  .resin-loader-initials span{font-size:30px}
+  @media(max-width:520px){.brand-wording{font-size:17px}.brand-emblem{width:34px;height:34px;flex-basis:34px}.footer-logo-large b{font-size:20px}}
+
   /* Écran d’accueil pendant le chargement */
   #resin-loader{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fffafd 0%,#f4e7f3 48%,#dfc9e2 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
   #resin-loader::before,#resin-loader::after{content:"";position:absolute;width:72vmax;height:72vmax;border-radius:42% 58% 63% 37% / 43% 42% 58% 57%;background:linear-gradient(135deg,#ffffff88,#c78bad30 45%,#80527f22);filter:blur(2px);animation:loader-liquid 11s ease-in-out infinite alternate}
@@ -220,14 +235,7 @@
 <body>
   <div id="resin-loader" role="status" aria-live="polite" aria-label="Chargement de Magie Résine">
     <div class="resin-loader-content">
-      <div class="resin-loader-mark" aria-hidden="true">
-        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M40 8C32 21 19 34 19 48a21 21 0 0 0 42 0C61 34 48 21 40 8Z" fill="url(#resinDrop)" stroke="#80527f" stroke-width="1.8"/>
-          <path d="M29 48c1-8 6-14 11-20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-          <circle cx="51" cy="52" r="4" fill="#fff" opacity=".65"/>
-          <defs><linearGradient id="resinDrop" x1="20" y1="13" x2="61" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".48" stop-color="#d9b8df"/><stop offset="1" stop-color="#b66e91"/></linearGradient></defs>
-        </svg>
-      </div>
+      <div class="resin-loader-mark" aria-hidden="true"><span class="resin-loader-symbol">✧</span><span class="resin-loader-initials">M<span>R</span></span></div>
       <div class="resin-loader-title">MAGIE RÉSINE</div>
       <div class="resin-loader-subtitle">Un instant, la magie prend forme…</div>
       <div class="resin-loader-track" aria-hidden="true"><span></span></div>
@@ -253,7 +261,7 @@
   <div id="event-announcement" class="event-announcement" role="status" aria-live="polite"></div>
   <header>
     <div class="nav">
-      <a class="brand" href="#accueil">MAGIE RÉSINE<small>OBJETS & CRÉATIONS UNIQUES</small></a>
+      <a class="brand brand-with-logo" href="#accueil"><span class="brand-emblem" aria-hidden="true">✧</span><span class="brand-wording">MAGIE RÉSINE<small>OBJETS & CRÉATIONS UNIQUES</small></span></a>
       <nav><a href="#accueil" data-page-link="accueil">Accueil</a><a href="#boutique" data-page-link="boutique">Boutique</a><a href="#personnalisation" data-page-link="surmesure">Sur mesure</a><a href="#apropos" data-page-link="atelier">Notre atelier</a><a href="#contact" data-page-link="contact">Contact</a></nav>
       <div class="nav-actions"><button class="iconbtn" onclick="showPage('boutique')">Découvrir</button><button class="iconbtn" onclick="openCart()">Panier (<span id="cart-count">0</span>)</button><button class="iconbtn" id="account-nav-button" type="button" onclick="openAccountModal()">Mon compte</button><button class="iconbtn menu" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button></div>
     </div>
@@ -319,7 +327,7 @@
     </section>
   </main>
 
-  <footer><div class="foot"><div><div class="brand">MAGIE RÉSINE<small style="color:#c6a77e">OBJETS & CRÉATIONS UNIQUES</small></div><p>Des créations artisanales en résine, imaginées avec passion et réalisées avec soin.</p></div><div><h3>La boutique</h3><p><a href="#boutique">Toutes les créations</a><br><a href="#personnalisation">Personnalisation</a><br><a href="#commande">Comment commander</a></p></div><div><h3>Informations</h3><p><a href="#faq">FAQ</a><br><a href="#contact">Contact</a><br><a href="#" onclick="alert('Ajoutez ici vos mentions légales et CGV avant la mise en ligne.')">Mentions légales & CGV</a></p></div></div><div class="copyright">© 2025 Magie Résine — Maquette de boutique. Tous droits réservés.</div></footer>
+  <footer><div class="foot"><div><div class="brand brand-with-logo footer-brand"><span class="brand-emblem" aria-hidden="true">✧</span><span class="brand-wording">MAGIE RÉSINE<small style="color:#c6a77e">OBJETS & CRÉATIONS UNIQUES</small></span></div><p>Des créations artisanales en résine, imaginées avec passion et réalisées avec soin.</p><div class="footer-logo-large" aria-label="Logo Magie Résine"><span>✧</span><b>Magie Résine</b><i>✦</i></div></div><div><h3>La boutique</h3><p><a href="#boutique">Toutes les créations</a><br><a href="#personnalisation">Personnalisation</a><br><a href="#commande">Comment commander</a></p></div><div><h3>Informations</h3><p><a href="#faq">FAQ</a><br><a href="#contact">Contact</a><br><a href="#" onclick="alert('Ajoutez ici vos mentions légales et CGV avant la mise en ligne.')">Mentions légales & CGV</a></p></div></div><div class="copyright">© 2025 Magie Résine — Maquette de boutique. Tous droits réservés.</div></footer>
 
   <div id="parcel-scanner" class="parcel-scanner" aria-hidden="true"><div class="parcel-scanner-box"><button class="close" onclick="closeParcelScanner()">×</button><span class="eyebrow">MAGIE RÉSINE · EXPÉDITION</span><h2>Scanner le code-barres</h2><p id="parcel-scan-order" style="font:13px Arial,sans-serif;color:#76677a"></p><video id="parcel-camera" autoplay playsinline muted></video><p id="parcel-scan-status" style="font:12px/1.6 Arial,sans-serif;color:#76677a">Autorisez l’appareil photo pour scanner le code du colis. Si le scan automatique n’est pas disponible, saisissez le numéro ci-dessous.</p><label for="parcel-tracking-input" style="display:block;font:12px Arial,sans-serif;margin:12px 0 6px">Numéro de suivi / code-barres</label><input id="parcel-tracking-input" class="field" placeholder="Scannez ou saisissez le code"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" onclick="saveParcelTracking()">Associer à la commande</button><button class="btn light" type="button" onclick="closeParcelScanner()">Annuler</button></div><p style="font:11px/1.6 Arial,sans-serif;color:#76677a">Le scan utilise l’appareil photo si le navigateur le permet. L’enregistrement est actuellement local à cette démonstration ; le suivi transporteur connecté sera configuré ensuite.</p></div></div>
   <div class="modal" id="account-modal" onclick="backdropClose(event,'account-modal')"><div class="modalbox account-box"><button class="close" type="button" onclick="closeModal('account-modal')">×</button><span class="eyebrow">MAGIE RÉSINE · ESPACE CLIENT</span><h2 id="account-title" style="font-weight:normal;margin:12px 0">Mon compte</h2><p id="account-intro" style="font:13px/1.7 Arial,sans-serif;color:var(--muted)">Créez votre compte ou connectez-vous pour retrouver votre espace client.</p><div id="account-auth-view"><div class="account-tabs"><button type="button" class="account-tab active" id="account-login-tab" onclick="setAccountMode('login')">Se connecter</button><button type="button" class="account-tab" id="account-signup-tab" onclick="setAccountMode('signup')">Créer un compte</button></div><form id="account-form" class="account-form" onsubmit="submitAccountForm(event)"><label id="account-name-wrap" style="display:none">Nom et prénom<input class="field" id="account-name" autocomplete="name" placeholder="Votre nom"></label><label>Adresse e-mail<input class="field" id="account-email" type="email" autocomplete="email" required placeholder="vous@exemple.fr"></label><label>Mot de passe<input class="field" id="account-password" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"></label><button class="btn" id="account-submit" type="submit">Se connecter</button></form><button class="account-reset" type="button" onclick="resetAccountPassword()">Mot de passe oublié ?</button></div><div id="account-reset-view" style="display:none"><form class="account-form" onsubmit="submitNewPassword(event)"><label>Nouveau mot de passe<input class="field" id="account-new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"></label><label>Confirmer le nouveau mot de passe<input class="field" id="account-confirm-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Confirmez votre mot de passe"></label><button class="btn" id="account-reset-submit" type="submit">Réinitialiser mon mot de passe</button></form></div><div id="account-connected-view" style="display:none"><p id="account-user-email" style="font:14px Arial,sans-serif"></p><p class="notice">Vous êtes connecté à votre espace client.</p><button class="btn light" type="button" onclick="signOutAccount()">Se déconnecter</button></div><p id="account-feedback" class="notice" role="status" aria-live="polite"></p></div></div>
