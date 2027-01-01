@@ -73,8 +73,7 @@
   
     main [data-page]{display:none}
     main [data-page].page-visible{display:block}
-    /* Secours d’affichage : l’accueil reste visible même si le script de navigation ne démarre pas. */
-    main [data-page="accueil"]{display:block}
+    /* Une seule rubrique est visible à la fois ; showPage() active la rubrique demandée. */
     nav a.active{color:var(--gold);font-weight:700}
     .page-section{scroll-margin-top:100px}
     #univers{padding:0;margin:0 0 34px}
