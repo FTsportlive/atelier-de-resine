@@ -37,7 +37,7 @@
     .step{border-color:#e6d3e6;background:#fffafd}
     .step b{color:#b66e91}
     .contact-copy h2{color:#65436d}
-    footer{background:linear-gradient(115deg,#392440,#60416a 65%,#80527f)}
+    footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,rgba(57,36,64,.78),rgba(145,103,54,.76) 58%,rgba(190,145,57,.78)),url("https://github.com/user-attachments/assets/8c13f4fa-e7ad-4be0-ba24-0164213e3b1b") center 54%/cover no-repeat}
     .modalbox{border:1px solid #eadce9;border-radius:8px}
     .notice{background:#f8edf7;border-left:3px solid #b66e91}
     .category-unavailable{background:#fbf4fa;border-color:#d8b8d7;color:#65436d}
@@ -260,9 +260,6 @@
     </section>
   </main>
 
-  <div class="footer-bottom-photo" aria-hidden="true">
-    <img src="https://github.com/user-attachments/assets/8c13f4fa-e7ad-4be0-ba24-0164213e3b1b" alt="">
-  </div>
   <footer><div class="foot"><div><div class="brand footer-brand">MAGIE RÉSINE<small style="color:#f0d7a0">OBJETS & CRÉATIONS UNIQUES</small></div><p>Des créations artisanales en résine, imaginées avec passion et réalisées avec soin.</p></div><div><h3>La boutique</h3><p><a href="#boutique">Toutes les créations</a><br><a href="#personnalisation">Personnalisation</a><br><a href="#commande">Comment commander</a></p></div><div><h3>Informations</h3><p><a href="#faq">FAQ</a><br><a href="#contact">Contact</a><br><a href="#" onclick="alert('Ajoutez ici vos mentions légales et CGV avant la mise en ligne.')">Mentions légales & CGV</a></p></div></div><div class="copyright" aria-hidden="true"></div></footer>
 
   <div id="parcel-scanner" class="parcel-scanner" aria-hidden="true"><div class="parcel-scanner-box"><button class="close" onclick="closeParcelScanner()">×</button><span class="eyebrow">MAGIE RÉSINE · EXPÉDITION</span><h2>Scanner le code-barres</h2><p id="parcel-scan-order" style="font:13px Arial,sans-serif;color:#76677a"></p><video id="parcel-camera" autoplay playsinline muted></video><p id="parcel-scan-status" style="font:12px/1.6 Arial,sans-serif;color:#76677a">Autorisez l’appareil photo pour scanner le code du colis. Si le scan automatique n’est pas disponible, saisissez le numéro ci-dessous.</p><label for="parcel-tracking-input" style="display:block;font:12px Arial,sans-serif;margin:12px 0 6px">Numéro de suivi / code-barres</label><input id="parcel-tracking-input" class="field" placeholder="Scannez ou saisissez le code"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" onclick="saveParcelTracking()">Associer à la commande</button><button class="btn light" type="button" onclick="closeParcelScanner()">Annuler</button></div><p style="font:11px/1.6 Arial,sans-serif;color:#76677a">Le scan utilise l’appareil photo si le navigateur le permet. L’enregistrement est actuellement local à cette démonstration ; le suivi transporteur connecté sera configuré ensuite.</p></div></div>
