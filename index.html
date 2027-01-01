@@ -181,6 +181,36 @@
     header .nav>a.brand::before{content:"";display:block;flex:0 0 62px;width:62px;height:62px;border-radius:12px;background-image:url("https://github.com/user-attachments/assets/8c13f4fa-e7ad-4be0-ba24-0164213e3b1b");background-size:190px auto;background-position:50% 39%;background-repeat:no-repeat;border:1px solid #e8c878;box-shadow:0 0 18px #f4c85a66}
     header .nav>a.brand small{text-align:left;margin-top:4px}
     @media(max-width:600px){header .nav>a.brand::before{flex-basis:48px;width:48px;height:48px;background-size:150px auto}}
+
+    /* Boutique : présentation plus chaleureuse, claire et harmonisée */
+    #boutique{background:linear-gradient(180deg,#fffafd 0%,#f8eff8 48%,#fffaf4 100%);padding-top:66px;padding-bottom:78px}
+    #boutique>.sectionhead{max-width:760px;margin:0 auto 42px;padding:34px 28px 30px;border:1px solid #ead8e8;border-radius:22px;background:linear-gradient(120deg,#fffafd 0%,#f4e8f4 52%,#fff5e7 100%);box-shadow:0 16px 42px #57345b0d}
+    #boutique>.sectionhead .eyebrow,#boutique #univers .eyebrow{color:#a47b36}
+    #boutique>.sectionhead h2{font-size:clamp(34px,4vw,48px);color:#392440;margin:12px 0}
+    #boutique>.sectionhead p{max-width:620px;margin:0 auto;line-height:1.8}
+    #boutique #univers{padding:30px 26px 34px;margin:0 0 34px;border:1px solid #ead8e8;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#fbf2fa 58%,#fff8ed 100%);box-shadow:0 14px 36px #57345b0b}
+    #boutique #univers .sectionhead{margin-bottom:24px}
+    #boutique #univers .sectionhead h2{font-size:30px;color:#513452}
+    #boutique .categories{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px}
+    #boutique .category{min-height:220px;border-radius:15px;border:1px solid #e8d8e5;box-shadow:0 8px 22px #39244014;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+    #boutique .category:before{z-index:-1;background:linear-gradient(0deg,rgba(38,20,43,.82),rgba(55,30,58,.12) 76%),var(--photo) center/cover;transition:transform .45s ease,filter .3s ease}
+    #boutique .category:hover{transform:translateY(-5px);border-color:#d4ad62;box-shadow:0 16px 30px #39244026}
+    #boutique .category span{font-size:21px;font-weight:600;text-shadow:0 2px 12px #160d1a;letter-spacing:.02em}
+    #boutique .shopbar{align-items:center;padding:17px;border:1px solid #ead8e8;border-radius:16px;background:#ffffffd9;box-shadow:0 8px 24px #57345b0b}
+    #boutique .shopbar .field{min-height:46px;border:1px solid #e4d4e4;border-radius:10px;background:#fff;color:#49354b;padding:12px 15px}
+    #boutique .shopbar .field:focus{border-color:#b88a45;box-shadow:0 0 0 3px #c9a45a22}
+    #boutique .shopbar .search{min-width:240px}
+    #boutique .products{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+    #boutique .product{border:1px solid #eadce9;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 24px #3924400c;transition:transform .25s ease,box-shadow .25s ease}
+    #boutique .product:hover{transform:translateY(-5px);border-color:#d9bd7a;box-shadow:0 16px 34px #3924401b}
+    #boutique .product img{aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,#f8edf7,#fff5e8)}
+    #boutique .product-info{padding:18px}
+    #boutique .tag{display:inline-block;padding:6px 9px;border-radius:30px;background:#f7edf6;color:#80527f;font-weight:700}
+    #boutique .product h3{color:#392440;line-height:1.35}
+    #boutique .price{color:#9a7134;font-weight:700}
+    #boutique .smallbtn{border-radius:8px;border-color:#80527f}
+    #boutique .smallbtn.primary{background:linear-gradient(110deg,#49304f,#80527f);border-color:#65436d}
+    @media(max-width:650px){#boutique{padding-top:38px;padding-bottom:48px}#boutique>.sectionhead{padding:25px 18px;margin-bottom:28px}#boutique #univers{padding:22px 14px}#boutique .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#boutique .category{min-height:170px;padding:15px}#boutique .category span{font-size:17px}#boutique .shopbar{padding:12px}#boutique .shopbar .field,#boutique .shopbar select.field{width:100%;min-width:0}#boutique .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#boutique .product-info{padding:12px}#boutique .product-actions{flex-direction:column}}
 </style>
 <style>.modal.empty-cart .modalbox{max-width:390px;text-align:center;padding:34px 28px;border-radius:12px}.modal.empty-cart .modalbox h2{font-size:23px;letter-spacing:.08em;color:var(--ink);margin:8px 0 18px}.empty-cart-message{font:13px/1.7 Arial,sans-serif;color:var(--muted)}.empty-cart-message .empty-cart-title{font:normal 21px Georgia,serif;color:var(--ink);margin:0 0 8px}.empty-cart-message .btn{margin-top:12px}
 </style>
